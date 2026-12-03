@@ -1,0 +1,122 @@
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  --paper: #f2f1ef;
+  --card: #ffffff;
+  --ink: #000;
+  --ink-2: #4a4846;
+  --ink-3: #7a7774;
+  --rule: rgba(0, 0, 0, 0.14);
+  --klein: #002fa7;
+  --klein-deep: #001b66;
+  --klein-tint: #e3e8f6;
+  --stage: #cdc8c4;
+  --warn: #b3261e;
+  --ok: #1d6b3a;
+  --radius: 6px;
+  --font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  color-scheme: light;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100dvh; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--klein); outline-offset: 2px; }
+::selection { background: var(--klein); color: #fff; }
+
+/* type */
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+h1, h2, h3 { margin: 0; font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
+h2 { font-size: 1.35rem; font-stretch: 112%; letter-spacing: -0.01em; }
+h3 { font-size: 1rem; font-stretch: 110%; }
+p { margin: 0; }
+.muted { color: var(--ink-2); }
+.small { font-size: 0.875rem; }
+.tiny { font-size: 0.78rem; color: var(--ink-3); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* woven label: the one recurring device, used for sizes and fit verdicts */
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.18em 0.55em 0.2em;
+  border-radius: 2px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-stretch: 115%;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.label.klein { background: var(--klein); }
+.label.warn { background: var(--warn); }
+.label.light { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0 1.1em;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 600;
+  font-stretch: 110%;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+.btn.primary { background: var(--klein); border-color: var(--klein); color: #fff; }
+.btn.primary:hover { background: var(--klein-deep); border-color: var(--klein-deep); }
+.btn.big { min-height: 56px; font-size: 1.1rem; padding: 0 1.6em; }
+.btn.quiet { border-color: transparent; background: transparent; }
+.btn.quiet:hover { background: rgba(0, 0, 0, 0.06); color: inherit; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--card); color: inherit; }
+.btn.primary:disabled:hover { background: var(--klein); color: #fff; }
+
+.linklike { background: none; border: 0; padding: 0; color: var(--klein); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+
+/* form bits */
+.field { display: grid; gap: 0.35rem; }
+.field > span { font-weight: 600; font-size: 0.9rem; }
+input[type="text"], input[type="number"], input[type="url"], select, textarea {
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+input[type="range"] { accent-color: var(--klein); width: 100%; }
+
+.segmented { display: inline-flex; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.segmented button { border: 0; background: var(--card); padding: 0 0.9em; min-height: 40px; font-weight: 600; font-stretch: 110%; }
+.segmented button + button { border-left: 1px solid var(--ink); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

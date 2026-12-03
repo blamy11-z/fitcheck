@@ -1,0 +1,12 @@
+{
+  "name": "fitcheck-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "f6f9ccf9fc0f4426b4b494adb545a590" }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://blamy11-z.github.io,https://blamyz-fitcheck.static.hf.space,https://blamyz-fitcheck.hf.space",
+    "PER_IP_PER_DAY": "20"
+  }
+}
