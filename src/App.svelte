@@ -152,7 +152,8 @@
   .tok input { flex: 1; }
 
   @media (max-width: 720px) {
-    .top { gap: 0.75rem; justify-content: space-between; }
+    /* backdrop-filter would make the header the containing block of the fixed tab bar */
+    .top { gap: 0.75rem; justify-content: space-between; backdrop-filter: none; background: var(--paper); }
     /* on a phone the sections move to a tab bar at the bottom */
     nav {
       position: fixed;
