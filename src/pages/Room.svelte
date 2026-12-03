@@ -67,4 +67,5 @@
     .go { position: sticky; bottom: calc(52px + env(safe-area-inset-bottom)); z-index: 5; padding: 0.75rem 0; background: linear-gradient(transparent, var(--paper) 30%); }
     .go .btn { flex: 1; }
   }
+  @media (min-width: 721px) and (max-width: 860px) { .go { bottom: 0; } }
 </style>
