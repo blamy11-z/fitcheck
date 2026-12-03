@@ -33,6 +33,8 @@ export interface Style {
   rules: string[];
   /** The look for each body; a style may have only one. */
   looks: Partial<Record<Sex, string[]>>;
+  /** Which look the Styles page shows first; then it alternates. Default man. */
+  lead?: Sex;
 }
 
 export type Build = "slim" | "average" | "solid" | "heavy";

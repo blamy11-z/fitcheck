@@ -192,7 +192,8 @@
      "cp-achilles",
      "vw-holdall"
     ]
-   }
+   },
+   "lead": "woman"
   },
   {
    "id": "minimal",
@@ -290,7 +291,8 @@
      "asics-kayano",
      "miu-sunglasses"
     ]
-   }
+   },
+   "lead": "woman"
   },
   {
    "id": "gorpcore",
@@ -439,7 +441,8 @@
      "sr-combat",
      "ch-snake-ring"
     ]
-   }
+   },
+   "lead": "woman"
   },
   {
    "id": "preppy",
@@ -463,7 +466,8 @@
      "shushu-pleated",
      "spezial-green"
     ]
-   }
+   },
+   "lead": "woman"
   },
   {
    "id": "clean",
@@ -488,7 +492,8 @@
      "therapy-flats",
      "prada-sunglasses"
     ]
-   }
+   },
+   "lead": "woman"
   },
   {
    "id": "coquette",
@@ -507,7 +512,8 @@
      "miu-ballerina",
      "cdg-big-bow"
     ]
-   }
+   },
+   "lead": "woman"
   }
  ],
  "items": [

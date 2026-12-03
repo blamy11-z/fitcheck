@@ -178,6 +178,7 @@ p("timex-marlin", TS, "todd snyder", "Marlin Mesh Watch", "extra", "u", "regular
 p("miu-sunglasses-gold", KI, "miu miu", "Aube Sunglasses - Gold / Dark Grey", "extra", "w", "regular", "old-money clean")
 p("ch-snake-ring", KI, "chrome hearts", "Snake Ring - Sterling Silver", "extra", "u", "regular", "opium drip grunge")
 
+# lead: which look the Styles page shows first (default man); the preview then alternates
 STYLES = [
     dict(id="streetwear", name="Streetwear", blurb="Skate and hip-hop staples: boxy tees, heavy hoodies, roomy cargos, a hyped sneaker.",
          rules=["Size up on tops, keep the hem at the hip.", "One loud piece, the rest plain.", "Sneakers carry the outfit."],
@@ -191,7 +192,7 @@ STYLES = [
     dict(id="archive", name="Archive", blurb="Japanese and Belgian designer pieces: Comme des Garçons, Margiela, Sacai. Cut matters more than colour.",
          rules=["Odd proportions on purpose.", "Black, navy, washed indigo.", "A Tabi or a Replica on the feet."],
          looks=dict(man=["cdg-oxford", "cdg-blazer", "cdg-backpile", "mm-replica"], woman=["cdg-play-tee", "vaquera-blazer", "kei-pleated", "tabi-ballerina"])),
-    dict(id="old-money", name="Old money", blurb="Quiet, expensive-looking basics: knitwear, tweed and good leather, nothing with a logo.",
+    dict(id="old-money", lead="woman", name="Old money", blurb="Quiet, expensive-looking basics: knitwear, tweed and good leather, nothing with a logo.",
          rules=["Navy, cream, camel and brown.", "Tuck the shirt in; let the knit sit at the belt.", "Leather on the feet, never sneakers."],
          looks=dict(man=["cdg-oxford", "stussy-cashmere", "drakes-tweed", "moncler-trousers", "churchs-loafer", "timex-marlin"], woman=["pp-cream-cardigan", "pp-westwind-trench", "pp-suede-midi", "cp-achilles", "vw-holdall"])),
     dict(id="minimal", name="Minimal", blurb="Few colours, clean lines, good fabric. Scandinavian and Japanese basics.",
@@ -203,7 +204,7 @@ STYLES = [
     dict(id="indie-sleaze", name="Indie sleaze", blurb="2008 party photos: skinny-ish denim, leather jacket, a vest top and scuffed shoes.",
          rules=["Black leather over something thin.", "Slim legs, worn-in shoes.", "Messy on purpose."],
          looks=dict(man=["thrasher-mag-tee", "stussy-garage", "levis-straight", "chuck-70"], woman=["vaquera-bra-tee", "pp-napoleon-leather", "pp-denim-mini", "bd-mary-jane", "vw-pearls"])),
-    dict(id="y2k", name="Y2K", blurb="Early 2000s: low rise, baby tees, track jackets and chunky sneakers.",
+    dict(id="y2k", lead="woman", name="Y2K", blurb="Early 2000s: low rise, baby tees, track jackets and chunky sneakers.",
          rules=["Short on top, low on the hips.", "Shiny sport fabrics.", "Tinted or tiny sunglasses."],
          looks=dict(man=["needles-track-jacket", "levis-loose", "bal-triple-s", "thrasher-mag-tee"], woman=["pp-dot-babytee", "needles-track-jacket", "pp-super-baggy", "asics-kayano", "miu-sunglasses"])),
     dict(id="gorpcore", name="Gorpcore", blurb="Mountain gear worn in town: Arc'teryx shells, Salomons, nylon pants.",
@@ -221,16 +222,16 @@ STYLES = [
     dict(id="techwear", name="Techwear", blurb="Black technical clothing: shells, cargo pockets, trail shoes. Function first.",
          rules=["Black and charcoal only.", "Tapered cargo pants.", "Waterproof outer layer."],
          looks=dict(man=["si-ls-polo", "si-parka", "y3-pant", "salomon-xt6"], woman=["arc-kragg-ls", "arc-alpha-sv", "gramicci-wr-cargo", "salomon-xt6"])),
-    dict(id="grunge", name="Grunge", blurb="Seattle, 1993: flannel, faded black, ripped knees, Docs.",
+    dict(id="grunge", lead="woman", name="Grunge", blurb="Seattle, 1993: flannel, faded black, ripped knees, Docs.",
          rules=["Flannel open over a tee.", "Faded black and washed denim.", "Dr. Martens or Chucks."],
          looks=dict(man=["thrasher-mag-tee", "ts-flannel", "levis-straight", "docs-1461", "uc-beanie"], woman=["pp-black-cami", "stussy-cardigan", "pp-pleated-denim", "sr-combat", "ch-snake-ring"])),
-    dict(id="preppy", name="Preppy", blurb="Ivy League: rugby shirts, quarter-zips, chinos and loafers, a little sporty.",
+    dict(id="preppy", lead="woman", name="Preppy", blurb="Ivy League: rugby shirts, quarter-zips, chinos and loafers, a little sporty.",
          rules=["Collars on everything.", "Navy, green, cream.", "Loafers, Wallabees or clean sneakers."],
          looks=dict(man=["dt-oxford-blue", "drakes-halfzip", "ald-denim", "ts-wallabee"], woman=["stussy-polo", "sr-ny-quarterzip", "shushu-pleated", "spezial-green"])),
-    dict(id="clean", name="Clean fit", blurb="Simple, neat and expensive-looking: crisp basics, nothing distressed, hair slicked back energy.",
+    dict(id="clean", lead="woman", name="Clean fit", blurb="Simple, neat and expensive-looking: crisp basics, nothing distressed, hair slicked back energy.",
          rules=["Neutral colours, sharp edges.", "Everything pressed and fitted.", "White sneakers or flats."],
          looks=dict(man=["drakes-grey-sweat", "ol-carlson", "cp-achilles", "prada-sunglasses"], woman=["pp-lace-cami", "ganni-blazer", "pp-pinstripe-flare", "therapy-flats", "prada-sunglasses"])),
-    dict(id="coquette", name="Coquette", blurb="Bows, lace and ballet flats: soft pink and cream, very feminine.",
+    dict(id="coquette", lead="woman", name="Coquette", blurb="Bows, lace and ballet flats: soft pink and cream, very feminine.",
          rules=["Bows wherever they fit.", "Lace, satin, pleats.", "Ballet flats or Mary Janes."],
          looks=dict(woman=["mj-bow-top", "pp-cream-cardigan", "pp-white-mini", "miu-ballerina", "cdg-big-bow"])),
 ]

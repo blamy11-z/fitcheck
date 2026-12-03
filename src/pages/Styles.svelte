@@ -1,15 +1,52 @@
 <script lang="ts">
   import Mirror from "../lib/Mirror.svelte";
-  import { app, CATALOG, gen, MANNEQUINS, sized, STYLES } from "../lib/state.svelte";
-  import type { Sex } from "../lib/types";
+  import { CATALOG, app, gen, MANNEQUINS, sized, STYLES } from "../lib/state.svelte";
+  import type { Sex, Style } from "../lib/types";
 
-  let sex = $state<Sex>(app.sex);
-  const list = $derived(STYLES.filter((s) => s.looks[sex]?.length));
+  /** How long each look stays up before the preview turns to the other one. */
+  const SWAP = 5000;
+  const sexesOf = (s: Style): Sex[] => {
+    const has = (["man", "woman"] as Sex[]).filter((x) => s.looks[x]?.length);
+    return s.lead === "woman" ? has.reverse() : has;
+  };
+
+  // "both" alternates the men's and women's looks of a style; Men or Women holds one
+  let mode = $state<"both" | Sex>("both");
+  const list = $derived(mode === "both" ? STYLES : STYLES.filter((s) => s.looks[mode as Sex]?.length));
   let activeId = $state(STYLES[0].id);
   const active = $derived(list.find((s) => s.id === activeId) ?? list[0]);
+  let shown = $state<Sex>(sexesOf(STYLES[0])[0]);
+  const sex = $derived<Sex>(mode !== "both" ? mode : active.looks[shown]?.length ? shown : sexesOf(active)[0]);
+  const alternating = $derived(mode === "both" && sexesOf(active).length > 1);
+
+  function choose(id: string) {
+    if (id === active.id) return;
+    activeId = id;
+    shown = sexesOf(STYLES.find((s) => s.id === id)!)[0];
+  }
+
+  // pointer or focus on the look pauses the swapping, so it doesn't change under the reader or the button
+  let hold = $state(false);
+  $effect(() => {
+    if (!alternating || hold) return;
+    const now = sex;
+    void active.id;
+    const t = setTimeout(() => (shown = now === "man" ? "woman" : "man"), SWAP);
+    return () => clearTimeout(t);
+  });
+
   let side = $state<"front" | "back">("front");
   const pieces = $derived((active.looks[sex] ?? []).map((id) => CATALOG.find((i) => i.id === id)!).filter(Boolean));
   const figure = $derived(MANNEQUINS.find((m) => m.sex === sex && m.build === "average"));
+
+  // the other look's pictures load in the background, so the swap doesn't flash empty tiles
+  $effect(() => {
+    for (const x of sexesOf(active))
+      for (const id of active.looks[x] ?? []) {
+        const i = CATALOG.find((c) => c.id === id);
+        if (i) new Image().src = sized(i.img, 400);
+      }
+  });
 
   // a look's photo exists once it has been generated; until then the mirror shows the pieces laid out
   let missing = $state<Record<string, boolean>>({});
@@ -25,7 +62,8 @@
   });
 
   async function wear() {
-    if (sex !== app.sex) await app.setBody({ sex, height: sex === "man" ? 178 : 166, weight: sex === "man" ? 72 : 58 });
+    const s = sex;
+    if (s !== app.sex) await app.setBody({ sex: s, height: s === "man" ? 178 : 166, weight: s === "man" ? 72 : 58 });
     app.wearLook(active);
     location.hash = "#/room";
   }
@@ -41,14 +79,24 @@
   </div>
 
   <div class="show">
-    <div class="preview">
+    <div class="preview" role="group" aria-label="{active.name}, {sex === 'man' ? "men's" : "women's"} look"
+      onpointerenter={() => (hold = true)} onpointerleave={() => (hold = false)}>
       {#if missing[key] === false}
-        <Mirror src={{ front: photo }} {figure} height={sex === "man" ? 182 : 170} alt="{active.name} look, {side} view" />
+        <Mirror src={{ front: photo }} {figure} height={sex === "man" ? 182 : 170} alt="{active.name}, {sex === 'man' ? "men's" : "women's"} look, {side} view" />
       {:else}
-        <figure class="board" aria-label="Pieces in the {active.name} look">
-          {#each pieces as p (p.id)}<img src={sized(p.img, 400)} alt="" />{/each}
-        </figure>
+        {#key `${active.id}-${sex}`}
+          <figure class="board" aria-label="Pieces in the {sex === 'man' ? "men's" : "women's"} {active.name} look">
+            {#each pieces as p (p.id)}<img src={sized(p.img, 400)} alt="" />{/each}
+          </figure>
+        {/key}
       {/if}
+      <p class="now">
+        <span>{sex === "man" ? "Men's look" : "Women's look"}</span>
+        {#if alternating}
+          {#key `${active.id}-${sex}-${hold}`}<i class="clock" class:held={hold} style="--swap: {SWAP}ms" aria-hidden="true"></i>{/key}
+          <span class="muted">{hold ? "paused" : sex === "man" ? "women's next" : "men's next"}</span>
+        {/if}
+      </p>
       <div class="segmented" role="group" aria-label="View">
         <button aria-pressed={side === "front"} onclick={() => (side = "front")}>Front</button>
         <button aria-pressed={side === "back"} onclick={() => (side = "back")}>Back</button>
@@ -57,8 +105,9 @@
 
     <div class="pick">
       <div class="who segmented" role="group" aria-label="Looks for">
-        <button aria-pressed={sex === "man"} onclick={() => (sex = "man")}>Men</button>
-        <button aria-pressed={sex === "woman"} onclick={() => (sex = "woman")}>Women</button>
+        <button aria-pressed={mode === "both"} onclick={() => (mode = "both")}>Men and women</button>
+        <button aria-pressed={mode === "man"} onclick={() => (mode = "man")}>Men</button>
+        <button aria-pressed={mode === "woman"} onclick={() => (mode = "woman")}>Women</button>
       </div>
       <ol class="names" aria-label="Styles">
         {#each list as s (s.id)}
@@ -66,14 +115,15 @@
             <button
               class="display"
               aria-current={active.id === s.id}
-              onmouseenter={() => (activeId = s.id)}
-              onfocus={() => (activeId = s.id)}
-              onclick={() => (activeId = s.id)}>{s.name}</button>
+              onmouseenter={() => choose(s.id)}
+              onfocus={() => choose(s.id)}
+              onclick={() => choose(s.id)}>{s.name}</button>
           </li>
         {/each}
       </ol>
 
-      <div class="detail" aria-live="polite">
+      <div class="detail" aria-live="polite" onpointerenter={() => (hold = true)} onpointerleave={() => (hold = false)}
+        onfocusin={() => (hold = true)} onfocusout={() => (hold = false)}>
         <p class="blurb">{active.blurb}</p>
         <ul class="rules">
           {#each active.rules as r}<li>{r}</li>{/each}
@@ -87,7 +137,7 @@
           {/each}
         </ul>
         <div class="cta">
-          <button class="btn primary big" onclick={wear}>Wear this look</button>
+          <button class="btn primary big" onclick={wear}>Wear the {sex === "man" ? "men's" : "women's"} look</button>
           <a class="btn quiet" href="#/model">Set my height and weight first</a>
         </div>
       </div>
@@ -121,6 +171,19 @@
     background: var(--card);
     border-radius: 4px;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 0 6px var(--card), 0 0 0 7px rgba(0, 0, 0, 0.18);
+  }
+  .board { animation: swap 0.45s ease both; }
+  @keyframes swap { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+  .now { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; font-weight: 600; width: 100%; }
+  .now .muted { font-weight: 400; }
+  /* fills while a look is up; full when the other one comes in */
+  .clock { flex: 1; height: 2px; background: var(--rule); position: relative; overflow: hidden; }
+  .clock::after { content: ""; position: absolute; inset: 0; background: var(--klein); transform-origin: left; animation: fill var(--swap) linear both; }
+  .clock.held::after { animation-play-state: paused; opacity: 0.4; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .board { animation: none; }
+    .clock::after { animation: none; transform: scaleX(1); opacity: 0.3; }
   }
   .board img { width: 100%; height: 100%; object-fit: cover; background: #fff; min-height: 0; }
   .board img:last-child:nth-child(odd) { grid-column: span 2; object-fit: contain; }
