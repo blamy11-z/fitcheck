@@ -30,3 +30,5 @@ worker/node_modules
 worker/.wrangler
 test-results
 playwright-report
+scripts/.shopcache.json
+scripts/_hf.mjs

@@ -4,8 +4,7 @@ import type { Body, Item, Size } from "./types";
 
 export interface ModelRec {
   id: "me";
-  source: "preset" | "generated" | "photo";
-  presetId?: string;
+  source: "photo";
   front: Blob;
   back?: Blob;
   at: number;
@@ -15,6 +14,8 @@ export interface LookRec {
   id: string;
   at: number;
   modelKey: string;
+  /** The outfit signature the pictures were made for. */
+  sig: string;
   outfit: { itemId: string; size?: Size }[];
   front: Blob;
   back?: Blob;
@@ -32,12 +33,13 @@ export interface RenderRec {
 interface Schema extends DBSchema {
   kv: { key: string; value: unknown };
   model: { key: string; value: ModelRec };
-  items: { key: string; value: Item & { blob?: Blob } };
+  items: { key: string; value: Item & { at?: number } };
   looks: { key: string; value: LookRec; indexes: { at: number } };
   renders: { key: string; value: RenderRec };
 }
 
-const db = openDB<Schema>("fitcheck", 1, {
+// "fitcheck2": the catalogue moved to real shop pieces and mannequins, so nothing from version 1 carries over
+const db = openDB<Schema>("fitcheck2", 1, {
   upgrade(d) {
     d.createObjectStore("kv");
     d.createObjectStore("model", { keyPath: "id" });
@@ -57,8 +59,9 @@ export const store = {
   setBody: (b: Body) => kv.set("body", b),
   model: async () => (await db).get("model", "me"),
   setModel: async (m: ModelRec) => void (await (await db).put("model", m)),
+  clearModel: async () => (await db).delete("model", "me"),
   items: async () => (await db).getAll("items"),
-  putItem: async (i: Item & { blob?: Blob }) => void (await (await db).put("items", i)),
+  putItem: async (i: Item & { at?: number }) => void (await (await db).put("items", i)),
   deleteItem: async (id: string) => (await db).delete("items", id),
   looks: async () => (await (await db).getAllFromIndex("looks", "at")).reverse(),
   putLook: async (l: LookRec) => void (await (await db).put("looks", l)),

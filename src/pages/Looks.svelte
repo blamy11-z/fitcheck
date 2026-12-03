@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { LookRec } from "../lib/db";
-  import { app } from "../lib/state.svelte";
+  import { app, sized } from "../lib/state.svelte";
 
   const urls = new Map<string, { front: string; back?: string }>();
   function pics(l: LookRec) {
@@ -78,13 +78,13 @@
               {@const it = itemOf(o.itemId)}
               {#if it}
                 <li>
-                  <img src={it.img} alt="" width="40" height="40" />
-                  <span class="nm small">{it.name}{#if o.size}<span class="label">{o.size}</span>{/if}</span>
+                  <img src={sized(it.img, 120)} alt="" width="40" height="50" />
+                  <span class="nm small"><strong>{it.brand}</strong> {it.name}{#if o.size}<span class="label">{o.size}</span>{/if}</span>
                   <span class="vote" role="group" aria-label="Decision for {it.name}">
                     <button aria-pressed={l.verdict[o.itemId] === "buy"} onclick={() => app.setVerdict(l, o.itemId, l.verdict[o.itemId] === "buy" ? undefined : "buy")}>Buy</button>
                     <button aria-pressed={l.verdict[o.itemId] === "skip"} class="skip" onclick={() => app.setVerdict(l, o.itemId, l.verdict[o.itemId] === "skip" ? undefined : "skip")}>Skip</button>
                   </span>
-                  {#if it.link}<a class="tiny shop" href={it.link} target="_blank" rel="noopener">Shop page</a>{/if}
+                  {#if it.link}<a class="tiny shop" href={it.link} target="_blank" rel="noopener">{it.price ? `${it.price} at the shop` : "Shop page"} ↗</a>{/if}
                 </li>
               {/if}
             {/each}
@@ -120,7 +120,7 @@
   .flip { position: absolute; right: 8px; bottom: 8px; background: rgba(255, 255, 255, 0.92); }
   .pieces { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .pieces li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 0.5rem; background: var(--card); padding: 4px 6px; border-radius: 4px; }
-  .pieces img { width: 40px; height: 40px; object-fit: contain; }
+  .pieces img { width: 40px; height: 50px; object-fit: cover; border-radius: 3px; }
   .nm { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; line-height: 1.2; }
   .vote { display: inline-flex; gap: 2px; }
   .vote button { min-height: 32px; padding: 0 0.6em; border: 1px solid var(--rule); background: var(--card); border-radius: 3px; font-size: 0.8rem; font-weight: 600; }

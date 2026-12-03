@@ -1,194 +1,3121 @@
 {
-  "avatars": [
-    { "id": "m1", "label": "Lean, 180 cm", "sex": "man", "height": 180, "weight": 70,
-      "desc": "a 22 year old man, 180 cm tall, slim athletic build, light skin, short dark brown hair" },
-    { "id": "m2", "label": "Broad, 186 cm", "sex": "man", "height": 186, "weight": 90,
-      "desc": "a 25 year old man, 186 cm tall, broad muscular build, dark brown skin, short black curly hair" },
-    { "id": "m3", "label": "Stocky, 172 cm", "sex": "man", "height": 172, "weight": 80,
-      "desc": "a 24 year old East Asian man, 172 cm tall, stocky build with a little belly, short straight black hair" },
-    { "id": "w1", "label": "Slim, 168 cm", "sex": "woman", "height": 168, "weight": 55,
-      "desc": "a 21 year old woman, 168 cm tall, slim build, fair skin, blonde hair tied back in a low bun" },
-    { "id": "w2", "label": "Curvy, 163 cm", "sex": "woman", "height": 163, "weight": 72,
-      "desc": "a 23 year old woman, 163 cm tall, curvy full-figured build, medium brown skin, dark hair tied back in a bun" },
-    { "id": "w3", "label": "Tall, 176 cm", "sex": "woman", "height": 176, "weight": 63,
-      "desc": "a 24 year old Black woman, 176 cm tall, long-legged slender build, short natural afro hair" }
-  ],
-  "styles": [
-    { "id": "old-money", "name": "Old money", "avatar": "m1",
-      "blurb": "Quiet, expensive-looking basics: knitwear, pleats, suede, nothing with a logo.",
-      "rules": ["Keep to navy, cream, camel and brown.", "Tuck the shirt in; let the knit sit at the belt.", "Leather or suede on the feet, never sneakers."],
-      "look": ["om-oxford", "om-cable", "om-chinos", "om-loafers"] },
-    { "id": "indie-sleaze", "name": "Indie sleaze", "avatar": "w1",
-      "blurb": "2008 after-party: skinny black, worn leather, a tee that looks older than you.",
-      "rules": ["Black base, one faded print.", "Tight on the legs, beat-up on the feet.", "Leather jacket does most of the work."],
-      "look": ["is-printtee", "is-biker", "is-mini", "is-canvas"] },
-    { "id": "streetwear", "name": "Streetwear", "avatar": "m2",
-      "blurb": "Drip: big silhouettes, heavy sneakers, one loud piece per fit.",
-      "rules": ["Wide on the bottom, boxy on top.", "Sneakers chunky enough to balance the pants.", "Only one graphic at a time."],
-      "look": ["st-graphic", "st-puffer", "st-cargo", "st-sneakers"] },
-    { "id": "casual", "name": "Casual", "avatar": "w2",
-      "blurb": "The everyday uniform done properly: denim, white, grey, clean sneakers.",
-      "rules": ["Two shades of denim are fine if one is much lighter.", "White sneakers, actually white.", "One layer on top is enough."],
-      "look": ["ca-tee", "ca-denimjacket", "ca-jeans", "ca-sneakers"] },
-    { "id": "minimal", "name": "Minimal", "avatar": "w3",
-      "blurb": "Black, white and proportion. The cut is the detail.",
-      "rules": ["No more than two colours.", "Play long against wide: long coat, wide trouser.", "Plain leather shoes."],
-      "look": ["mi-shirt", "mi-coat", "mi-widetrousers", "mi-derby"] },
-    { "id": "archive", "name": "Archive", "avatar": "m1",
-      "blurb": "Avant-garde runway mood: drape, length, layers in black and grey.",
-      "rules": ["Everything a bit too long.", "Layer different lengths on purpose.", "Heavy boots ground the drape."],
-      "look": ["ar-drape", "ar-longcoat", "ar-dropcrotch", "ar-platforms"] },
-    { "id": "y2k", "name": "Y2K", "avatar": "w1",
-      "blurb": "Early-2000s pop: baby tees, low flares, velour and tinted shades.",
-      "rules": ["Small on top, flared on the bottom.", "Pastels and silver.", "Shades are part of the outfit."],
-      "look": ["y2-babytee", "y2-track", "y2-flares", "y2-platformsneak"] },
-    { "id": "gorpcore", "name": "Gorpcore", "avatar": "m3",
-      "blurb": "Hiking gear worn in the city: shells, fleece, trail shoes, loud colour blocks.",
-      "rules": ["One bright technical piece.", "Function first: zips, toggles, nylon.", "Trail shoes, not boots."],
-      "look": ["go-tee", "go-shell", "go-hikepants", "go-trail"] },
-    { "id": "workwear", "name": "Workwear", "avatar": "m2",
-      "blurb": "Built for a workshop: duck canvas, carpenter pants, heavy boots.",
-      "rules": ["Earth tones: tan, brown, rust, olive.", "Relaxed pants with a small cuff.", "Boots that look worn in."],
-      "look": ["wo-henley", "wo-chore", "wo-carpenter", "wo-boots"] }
-  ],
-  "items": [
-    { "id": "om-oxford", "name": "White oxford shirt", "slot": "top", "kind": "top", "fit": "regular", "styles": ["old-money", "casual"], "color": "white",
-      "desc": "a crisp white cotton oxford button-down shirt with a button-down collar" },
-    { "id": "om-polo", "name": "Ecru knitted polo", "slot": "top", "kind": "top", "fit": "regular", "styles": ["old-money"], "color": "cream",
-      "desc": "an ecru short-sleeve knitted polo shirt with a three-button placket" },
-    { "id": "om-cable", "name": "Cream cable-knit sweater", "slot": "mid", "kind": "top", "fit": "regular", "styles": ["old-money"], "color": "cream",
-      "desc": "a cream chunky cable-knit wool crewneck sweater" },
-    { "id": "om-quarterzip", "name": "Navy merino quarter-zip", "slot": "mid", "kind": "top", "fit": "regular", "styles": ["old-money"], "color": "navy",
-      "desc": "a navy fine merino wool quarter-zip pullover" },
-    { "id": "om-blazer", "name": "Navy wool blazer", "slot": "outer", "kind": "outer", "fit": "regular", "styles": ["old-money"], "color": "navy",
-      "desc": "a navy single-breasted wool blazer with gold buttons" },
-    { "id": "om-camel", "name": "Camel overcoat", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["old-money", "minimal"], "color": "camel",
-      "desc": "a knee-length camel wool overcoat with notch lapels" },
-    { "id": "om-chinos", "name": "Stone pleated trousers", "slot": "bottom", "kind": "bottom", "fit": "regular", "styles": ["old-money"], "color": "beige",
-      "desc": "stone beige pleated cotton trousers with a straight leg" },
-    { "id": "om-pleatskirt", "name": "Navy pleated midi skirt", "slot": "bottom", "kind": "bottom", "fit": "regular", "styles": ["old-money"], "color": "navy",
-      "desc": "a navy knife-pleated wool midi skirt" },
-    { "id": "om-loafers", "name": "Brown suede loafers", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["old-money"], "color": "brown",
-      "desc": "a pair of brown suede penny loafers" },
-
-    { "id": "is-printtee", "name": "Faded black print tee", "slot": "top", "kind": "top", "fit": "slim", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "a washed-out faded black t-shirt with a cracked white star print on the chest" },
-    { "id": "is-stripe", "name": "Breton stripe long-sleeve", "slot": "top", "kind": "top", "fit": "slim", "styles": ["indie-sleaze"], "color": "white",
-      "desc": "a white and navy Breton striped long-sleeve top" },
-    { "id": "is-biker", "name": "Black leather biker jacket", "slot": "outer", "kind": "outer", "fit": "slim", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "a worn black leather biker jacket with an asymmetric silver zip" },
-    { "id": "is-velvet", "name": "Black velvet blazer", "slot": "outer", "kind": "outer", "fit": "slim", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "a slim black velvet blazer" },
-    { "id": "is-skinny", "name": "Ripped black skinny jeans", "slot": "bottom", "kind": "bottom", "fit": "slim", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "black skinny jeans with ripped knees" },
-    { "id": "is-mini", "name": "Black leather mini skirt", "slot": "bottom", "kind": "bottom", "fit": "slim", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "a black leather mini skirt" },
-    { "id": "is-canvas", "name": "Worn canvas high-tops", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["indie-sleaze", "casual"], "color": "white",
-      "desc": "a pair of worn, slightly dirty off-white canvas high-top sneakers" },
-    { "id": "is-shades", "name": "Black oval sunglasses", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["indie-sleaze"], "color": "black",
-      "desc": "a pair of small black oval sunglasses" },
-
-    { "id": "st-graphic", "name": "Boxy graphic tee", "slot": "top", "kind": "top", "fit": "oversized", "styles": ["streetwear"], "color": "white",
-      "desc": "a boxy oversized white heavyweight t-shirt with a large abstract black and red graphic print on the front" },
-    { "id": "st-hoodie", "name": "Washed grey hoodie", "slot": "mid", "kind": "top", "fit": "oversized", "styles": ["streetwear", "casual"], "color": "grey",
-      "desc": "an oversized washed charcoal grey heavyweight hoodie" },
-    { "id": "st-puffer", "name": "Cropped black puffer", "slot": "outer", "kind": "outer", "fit": "oversized", "styles": ["streetwear"], "color": "black",
-      "desc": "a cropped glossy black puffer jacket" },
-    { "id": "st-varsity", "name": "Green varsity jacket", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["streetwear"], "color": "green",
-      "desc": "a forest green wool varsity jacket with cream leather sleeves and striped rib trims" },
-    { "id": "st-cargo", "name": "Baggy black cargo pants", "slot": "bottom", "kind": "bottom", "fit": "oversized", "styles": ["streetwear"], "color": "black",
-      "desc": "baggy black cotton cargo pants with large side pockets" },
-    { "id": "st-jorts", "name": "Baggy denim jorts", "slot": "bottom", "kind": "bottom", "fit": "oversized", "styles": ["streetwear"], "color": "blue",
-      "desc": "baggy mid-blue denim shorts that reach below the knee" },
-    { "id": "st-sneakers", "name": "Chunky grey sneakers", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["streetwear"], "color": "grey",
-      "desc": "a pair of chunky grey and silver running sneakers with thick soles" },
-    { "id": "st-beanie", "name": "Black ribbed beanie", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["streetwear"], "color": "black",
-      "desc": "a black ribbed knit beanie" },
-
-    { "id": "ca-tee", "name": "White crew tee", "slot": "top", "kind": "top", "fit": "regular", "styles": ["casual", "minimal"], "color": "white",
-      "desc": "a plain white cotton crew-neck t-shirt" },
-    { "id": "ca-crewneck", "name": "Heather grey sweatshirt", "slot": "mid", "kind": "top", "fit": "relaxed", "styles": ["casual"], "color": "grey",
-      "desc": "a heather grey crewneck sweatshirt" },
-    { "id": "ca-flannel", "name": "Red check flannel", "slot": "mid", "kind": "top", "fit": "relaxed", "styles": ["casual", "workwear"], "color": "red",
-      "desc": "a red and black buffalo check flannel overshirt" },
-    { "id": "ca-denimjacket", "name": "Blue denim jacket", "slot": "outer", "kind": "outer", "fit": "regular", "styles": ["casual"], "color": "blue",
-      "desc": "a classic mid-blue denim trucker jacket" },
-    { "id": "ca-jeans", "name": "Mid-wash straight jeans", "slot": "bottom", "kind": "bottom", "fit": "regular", "styles": ["casual"], "color": "blue",
-      "desc": "mid-wash blue straight-leg jeans" },
-    { "id": "ca-sneakers", "name": "White leather sneakers", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["casual", "minimal"], "color": "white",
-      "desc": "a pair of clean minimal white leather low-top sneakers" },
-    { "id": "ca-cap", "name": "Navy baseball cap", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["casual"], "color": "navy",
-      "desc": "a plain navy cotton baseball cap" },
-
-    { "id": "mi-boxytee", "name": "Boxy black tee", "slot": "top", "kind": "top", "fit": "oversized", "styles": ["minimal", "archive"], "color": "black",
-      "desc": "a boxy black heavyweight cotton t-shirt with dropped shoulders" },
-    { "id": "mi-shirt", "name": "Oversized white poplin shirt", "slot": "top", "kind": "top", "fit": "oversized", "styles": ["minimal"], "color": "white",
-      "desc": "an oversized crisp white cotton poplin shirt" },
-    { "id": "mi-knit", "name": "Charcoal fine-knit crewneck", "slot": "mid", "kind": "top", "fit": "regular", "styles": ["minimal"], "color": "grey",
-      "desc": "a charcoal grey fine-gauge knit crewneck sweater" },
-    { "id": "mi-coat", "name": "Long black wool coat", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["minimal", "archive"], "color": "black",
-      "desc": "a long black wool coat that reaches below the knee" },
-    { "id": "mi-widetrousers", "name": "Black wide-leg trousers", "slot": "bottom", "kind": "bottom", "fit": "relaxed", "styles": ["minimal"], "color": "black",
-      "desc": "black wide-leg tailored trousers" },
-    { "id": "mi-slipskirt", "name": "Black satin slip skirt", "slot": "bottom", "kind": "bottom", "fit": "regular", "styles": ["minimal"], "color": "black",
-      "desc": "a black satin bias-cut midi slip skirt" },
-    { "id": "mi-derby", "name": "Black leather derbies", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["minimal"], "color": "black",
-      "desc": "a pair of polished black leather derby shoes" },
-    { "id": "mi-flats", "name": "Black ballet flats", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["minimal", "old-money"], "color": "black",
-      "desc": "a pair of black leather ballet flats" },
-    { "id": "mi-tote", "name": "Black leather tote", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["minimal"], "color": "black",
-      "desc": "a structured black leather tote bag" },
-
-    { "id": "ar-drape", "name": "Draped jersey top", "slot": "top", "kind": "top", "fit": "relaxed", "styles": ["archive"], "color": "black",
-      "desc": "a long black asymmetric draped jersey top with an uneven hem" },
-    { "id": "ar-mohair", "name": "Distressed mohair knit", "slot": "mid", "kind": "top", "fit": "oversized", "styles": ["archive"], "color": "grey",
-      "desc": "an oversized grey distressed mohair sweater with holes and loose threads" },
-    { "id": "ar-longcoat", "name": "Black duster coat", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["archive"], "color": "black",
-      "desc": "an ankle-length black lightweight duster coat" },
-    { "id": "ar-dropcrotch", "name": "Drop-crotch trousers", "slot": "bottom", "kind": "bottom", "fit": "oversized", "styles": ["archive"], "color": "black",
-      "desc": "black drop-crotch trousers that taper at the ankle" },
-    { "id": "ar-platforms", "name": "Platform leather boots", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["archive"], "color": "black",
-      "desc": "a pair of black leather boots with thick platform soles" },
-    { "id": "ar-pouch", "name": "Black crossbody pouch", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["archive", "streetwear"], "color": "black",
-      "desc": "a small black leather crossbody pouch bag with a long strap" },
-
-    { "id": "y2-babytee", "name": "Pink baby tee", "slot": "top", "kind": "top", "fit": "slim", "styles": ["y2k"], "color": "pink",
-      "desc": "a cropped fitted pastel pink baby tee with a small rhinestone heart" },
-    { "id": "y2-track", "name": "Baby-blue velour track jacket", "slot": "outer", "kind": "outer", "fit": "slim", "styles": ["y2k"], "color": "blue",
-      "desc": "a baby blue velour zip-up track jacket" },
-    { "id": "y2-flares", "name": "Low-rise flared jeans", "slot": "bottom", "kind": "bottom", "fit": "slim", "styles": ["y2k"], "color": "blue",
-      "desc": "low-rise light blue flared jeans" },
-    { "id": "y2-denimmini", "name": "Denim mini skirt", "slot": "bottom", "kind": "bottom", "fit": "slim", "styles": ["y2k"], "color": "blue",
-      "desc": "a light blue denim mini skirt" },
-    { "id": "y2-platformsneak", "name": "Silver platform sneakers", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["y2k"], "color": "silver",
-      "desc": "a pair of white and silver platform sneakers" },
-    { "id": "y2-shades", "name": "Tinted shield sunglasses", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["y2k"], "color": "pink",
-      "desc": "a pair of rimless shield sunglasses with pink tinted lenses" },
-
-    { "id": "go-tee", "name": "Olive tech tee", "slot": "top", "kind": "top", "fit": "regular", "styles": ["gorpcore"], "color": "olive",
-      "desc": "an olive green quick-dry technical t-shirt" },
-    { "id": "go-fleece", "name": "Teal fleece jacket", "slot": "mid", "kind": "outer", "fit": "relaxed", "styles": ["gorpcore"], "color": "teal",
-      "desc": "a teal fleece zip jacket with a purple chest pocket and contrast panels" },
-    { "id": "go-shell", "name": "Orange shell jacket", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["gorpcore"], "color": "orange",
-      "desc": "a bright orange waterproof technical shell jacket with a hood and taped seams" },
-    { "id": "go-hikepants", "name": "Grey nylon hiking pants", "slot": "bottom", "kind": "bottom", "fit": "regular", "styles": ["gorpcore"], "color": "grey",
-      "desc": "grey nylon hiking pants with zip pockets and toggles at the hem" },
-    { "id": "go-trail", "name": "Olive trail shoes", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["gorpcore"], "color": "olive",
-      "desc": "a pair of olive and black trail running shoes with lugged soles" },
-    { "id": "go-cap", "name": "Camp cap", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["gorpcore"], "color": "beige",
-      "desc": "a beige nylon five-panel camp cap" },
-
-    { "id": "wo-henley", "name": "Off-white waffle henley", "slot": "top", "kind": "top", "fit": "regular", "styles": ["workwear"], "color": "cream",
-      "desc": "an off-white waffle-knit long-sleeve henley" },
-    { "id": "wo-vest", "name": "Black quilted vest", "slot": "mid", "kind": "outer", "fit": "regular", "styles": ["workwear"], "color": "black",
-      "desc": "a black quilted liner vest with snap buttons" },
-    { "id": "wo-chore", "name": "Brown duck chore jacket", "slot": "outer", "kind": "outer", "fit": "relaxed", "styles": ["workwear"], "color": "brown",
-      "desc": "a brown duck canvas chore jacket with a corduroy collar and patch pockets" },
-    { "id": "wo-carpenter", "name": "Tan carpenter pants", "slot": "bottom", "kind": "bottom", "fit": "relaxed", "styles": ["workwear"], "color": "tan",
-      "desc": "relaxed tan duck canvas carpenter pants with a hammer loop" },
-    { "id": "wo-boots", "name": "Brown work boots", "slot": "shoes", "kind": "shoes", "fit": "regular", "styles": ["workwear"], "color": "brown",
-      "desc": "a pair of brown leather lace-up work boots" },
-    { "id": "wo-beanie", "name": "Rust watch cap", "slot": "extra", "kind": "acc", "fit": "regular", "styles": ["workwear"], "color": "rust",
-      "desc": "a rust orange ribbed watch cap beanie" }
-  ]
+ "mannequins": [
+  {
+   "id": "man-slim",
+   "sex": "man",
+   "build": "slim",
+   "label": "Slim",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "man-average",
+   "sex": "man",
+   "build": "average",
+   "label": "Average",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "man-solid",
+   "sex": "man",
+   "build": "solid",
+   "label": "Solid",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "man-heavy",
+   "sex": "man",
+   "build": "heavy",
+   "label": "Heavy",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "woman-slim",
+   "sex": "woman",
+   "build": "slim",
+   "label": "Slim",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "woman-average",
+   "sex": "woman",
+   "build": "average",
+   "label": "Average",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "woman-solid",
+   "sex": "woman",
+   "build": "solid",
+   "label": "Curvy",
+   "top": 0.05,
+   "bottom": 0.95
+  },
+  {
+   "id": "woman-heavy",
+   "sex": "woman",
+   "build": "heavy",
+   "label": "Full",
+   "top": 0.05,
+   "bottom": 0.95
+  }
+ ],
+ "styles": [
+  {
+   "id": "streetwear",
+   "name": "Streetwear",
+   "blurb": "Skate and hip-hop staples: boxy tees, heavy hoodies, roomy cargos, a hyped sneaker.",
+   "rules": [
+    "Size up on tops, keep the hem at the hip.",
+    "One loud piece, the rest plain.",
+    "Sneakers carry the outfit."
+   ],
+   "looks": {
+    "man": [
+     "stussy-crown-tee",
+     "stussy-hoodie",
+     "nsb-ishod-cargo",
+     "aj1-royal",
+     "uc-cap"
+    ],
+    "woman": [
+     "pp-art-babytee",
+     "stussy-puffer",
+     "pp-hudsen-cargo",
+     "nsb-dunk"
+    ]
+   }
+  },
+  {
+   "id": "drip",
+   "name": "Drip",
+   "blurb": "Designer streetwear turned up: Balenciaga, Rick Owens, Chrome Hearts, worn all at once.",
+   "rules": [
+    "Silver jewellery, stacked.",
+    "Black base, one statement shoe.",
+    "Logos are allowed, but on one piece at a time."
+   ],
+   "looks": {
+    "man": [
+     "si-hoodie",
+     "bal-dring-cargo",
+     "bal-runner",
+     "ch-dog-tag",
+     "prada-sunglasses"
+    ],
+    "woman": [
+     "vw-knot-corset",
+     "moncler-teddy-cardigan",
+     "miu-plaid",
+     "miu-ballerina",
+     "miu-sunglasses"
+    ]
+   }
+  },
+  {
+   "id": "opium",
+   "name": "Opium",
+   "blurb": "All black, long and stacked: leather, flared denim and chunky high-tops, after the label and its rappers.",
+   "rules": [
+    "Black on black, textures do the work.",
+    "Jeans long enough to stack over the shoes.",
+    "Silver hardware and rings."
+   ],
+   "looks": {
+    "man": [
+     "ro-jumbo-tee",
+     "ro-hollywood",
+     "ro-geth",
+     "ro-geobasket",
+     "ch-snake-ring"
+    ],
+    "woman": [
+     "vw-knot-corset",
+     "pp-napoleon-leather",
+     "ro-geth-w",
+     "pp-knee-boots",
+     "ch-dog-tag"
+    ]
+   }
+  },
+  {
+   "id": "archive",
+   "name": "Archive",
+   "blurb": "Japanese and Belgian designer pieces: Comme des Garçons, Margiela, Sacai. Cut matters more than colour.",
+   "rules": [
+    "Odd proportions on purpose.",
+    "Black, navy, washed indigo.",
+    "A Tabi or a Replica on the feet."
+   ],
+   "looks": {
+    "man": [
+     "cdg-oxford",
+     "cdg-blazer",
+     "cdg-backpile",
+     "mm-replica"
+    ],
+    "woman": [
+     "cdg-play-tee",
+     "vaquera-blazer",
+     "kei-pleated",
+     "tabi-ballerina"
+    ]
+   }
+  },
+  {
+   "id": "old-money",
+   "name": "Old money",
+   "blurb": "Quiet, expensive-looking basics: knitwear, tweed and good leather, nothing with a logo.",
+   "rules": [
+    "Navy, cream, camel and brown.",
+    "Tuck the shirt in; let the knit sit at the belt.",
+    "Leather on the feet, never sneakers."
+   ],
+   "looks": {
+    "man": [
+     "cdg-oxford",
+     "stussy-cashmere",
+     "drakes-tweed",
+     "moncler-trousers",
+     "churchs-loafer",
+     "timex-marlin"
+    ],
+    "woman": [
+     "pp-cream-cardigan",
+     "pp-westwind-trench",
+     "pp-suede-midi",
+     "cp-achilles",
+     "vw-holdall"
+    ]
+   }
+  },
+  {
+   "id": "minimal",
+   "name": "Minimal",
+   "blurb": "Few colours, clean lines, good fabric. Scandinavian and Japanese basics.",
+   "rules": [
+    "Three colours at most.",
+    "Straight or wide trousers, no rips.",
+    "White leather sneakers or plain boots."
+   ],
+   "looks": {
+    "man": [
+     "cdg-play-tee",
+     "ol-halt-blazer",
+     "ol-carlson",
+     "cp-achilles"
+    ],
+    "woman": [
+     "bd-envelope-tee",
+     "vaquera-blazer",
+     "pp-naylor-wide",
+     "mm-replica"
+    ]
+   }
+  },
+  {
+   "id": "casual",
+   "name": "Casual",
+   "blurb": "Everyday clothes that fit well: a good tee, denim, sneakers you can walk in.",
+   "rules": [
+    "Blue denim goes with everything here.",
+    "One layer over the tee.",
+    "Grey or white sneakers."
+   ],
+   "looks": {
+    "man": [
+     "dt-flag-tee",
+     "kith-alonzo-denim",
+     "ald-denim",
+     "nb-990-grey"
+    ],
+    "woman": [
+     "bd-envelope-tee",
+     "pp-beige-cardigan",
+     "pp-naylor-wide",
+     "samba-white"
+    ]
+   }
+  },
+  {
+   "id": "indie-sleaze",
+   "name": "Indie sleaze",
+   "blurb": "2008 party photos: skinny-ish denim, leather jacket, a vest top and scuffed shoes.",
+   "rules": [
+    "Black leather over something thin.",
+    "Slim legs, worn-in shoes.",
+    "Messy on purpose."
+   ],
+   "looks": {
+    "man": [
+     "thrasher-mag-tee",
+     "stussy-garage",
+     "levis-straight",
+     "chuck-70"
+    ],
+    "woman": [
+     "vaquera-bra-tee",
+     "pp-napoleon-leather",
+     "pp-denim-mini",
+     "bd-mary-jane",
+     "vw-pearls"
+    ]
+   }
+  },
+  {
+   "id": "y2k",
+   "name": "Y2K",
+   "blurb": "Early 2000s: low rise, baby tees, track jackets and chunky sneakers.",
+   "rules": [
+    "Short on top, low on the hips.",
+    "Shiny sport fabrics.",
+    "Tinted or tiny sunglasses."
+   ],
+   "looks": {
+    "man": [
+     "needles-track-jacket",
+     "levis-loose",
+     "bal-triple-s",
+     "thrasher-mag-tee"
+    ],
+    "woman": [
+     "pp-dot-babytee",
+     "needles-track-jacket",
+     "pp-super-baggy",
+     "asics-kayano",
+     "miu-sunglasses"
+    ]
+   }
+  },
+  {
+   "id": "gorpcore",
+   "name": "Gorpcore",
+   "blurb": "Mountain gear worn in town: Arc'teryx shells, Salomons, nylon pants.",
+   "rules": [
+    "Technical fabric, earthy or black.",
+    "Trail shoes, not sneakers.",
+    "A beanie, even indoors."
+   ],
+   "looks": {
+    "man": [
+     "arc-kragg-ls",
+     "arc-beta",
+     "gramicci-pant",
+     "salomon-xt6",
+     "arc-toque"
+    ],
+    "woman": [
+     "arc-kragg-ls",
+     "arc-alpha-sv",
+     "pp-hudsen-cargo",
+     "salomon-xt4",
+     "arc-toque"
+    ]
+   }
+  },
+  {
+   "id": "workwear",
+   "name": "Workwear",
+   "blurb": "Carhartt, Dickies and chore jackets: tough cotton, double knees, boots.",
+   "rules": [
+    "Brown, navy, washed black.",
+    "Work pants straight and a bit long.",
+    "Boots or beaten sneakers."
+   ],
+   "looks": {
+    "man": [
+     "cw-nike-tee",
+     "drakes-chore",
+     "cw-double-knee",
+     "ol-camion"
+    ],
+    "woman": [
+     "cw-nike-tee",
+     "kith-alonzo-denim",
+     "cw-double-knee",
+     "ol-camion"
+    ]
+   }
+  },
+  {
+   "id": "skater",
+   "name": "Skater",
+   "blurb": "Thrasher, Vans and Dickies: loose, hard-wearing, a bit beaten up.",
+   "rules": [
+    "Wide pants, cuffed or frayed.",
+    "Vans or SB Dunks.",
+    "A beanie or a cap."
+   ],
+   "looks": {
+    "man": [
+     "thrasher-flame-hoodie",
+     "dickies-874",
+     "vans-old-skool",
+     "uc-beanie"
+    ],
+    "woman": [
+     "thrasher-mag-tee",
+     "thrasher-coach",
+     "pp-super-baggy",
+     "nsb-dunk",
+     "bk-chrome-cap"
+    ]
+   }
+  },
+  {
+   "id": "blokecore",
+   "name": "Blokecore",
+   "blurb": "Football terraces: retro jerseys, track jackets, jeans and Sambas.",
+   "rules": [
+    "A football shirt, untucked.",
+    "Straight blue jeans or track pants.",
+    "Sambas or Spezials."
+   ],
+   "looks": {
+    "man": [
+     "adidas-clot-jersey",
+     "jordan-fty-track",
+     "levis-straight",
+     "samba-black"
+    ],
+    "woman": [
+     "jordan-fty-jersey",
+     "needles-track-jacket",
+     "pp-top-model",
+     "spezial-green"
+    ]
+   }
+  },
+  {
+   "id": "techwear",
+   "name": "Techwear",
+   "blurb": "Black technical clothing: shells, cargo pockets, trail shoes. Function first.",
+   "rules": [
+    "Black and charcoal only.",
+    "Tapered cargo pants.",
+    "Waterproof outer layer."
+   ],
+   "looks": {
+    "man": [
+     "si-ls-polo",
+     "si-parka",
+     "y3-pant",
+     "salomon-xt6"
+    ],
+    "woman": [
+     "arc-kragg-ls",
+     "arc-alpha-sv",
+     "gramicci-wr-cargo",
+     "salomon-xt6"
+    ]
+   }
+  },
+  {
+   "id": "grunge",
+   "name": "Grunge",
+   "blurb": "Seattle, 1993: flannel, faded black, ripped knees, Docs.",
+   "rules": [
+    "Flannel open over a tee.",
+    "Faded black and washed denim.",
+    "Dr. Martens or Chucks."
+   ],
+   "looks": {
+    "man": [
+     "thrasher-mag-tee",
+     "ts-flannel",
+     "levis-straight",
+     "docs-1461",
+     "uc-beanie"
+    ],
+    "woman": [
+     "pp-black-cami",
+     "stussy-cardigan",
+     "pp-pleated-denim",
+     "sr-combat",
+     "ch-snake-ring"
+    ]
+   }
+  },
+  {
+   "id": "preppy",
+   "name": "Preppy",
+   "blurb": "Ivy League: rugby shirts, quarter-zips, chinos and loafers, a little sporty.",
+   "rules": [
+    "Collars on everything.",
+    "Navy, green, cream.",
+    "Loafers, Wallabees or clean sneakers."
+   ],
+   "looks": {
+    "man": [
+     "dt-oxford-blue",
+     "drakes-halfzip",
+     "ald-denim",
+     "ts-wallabee"
+    ],
+    "woman": [
+     "stussy-polo",
+     "sr-ny-quarterzip",
+     "shushu-pleated",
+     "spezial-green"
+    ]
+   }
+  },
+  {
+   "id": "clean",
+   "name": "Clean fit",
+   "blurb": "Simple, neat and expensive-looking: crisp basics, nothing distressed, hair slicked back energy.",
+   "rules": [
+    "Neutral colours, sharp edges.",
+    "Everything pressed and fitted.",
+    "White sneakers or flats."
+   ],
+   "looks": {
+    "man": [
+     "drakes-grey-sweat",
+     "ol-carlson",
+     "cp-achilles",
+     "prada-sunglasses"
+    ],
+    "woman": [
+     "pp-lace-cami",
+     "ganni-blazer",
+     "pp-pinstripe-flare",
+     "therapy-flats",
+     "prada-sunglasses"
+    ]
+   }
+  },
+  {
+   "id": "coquette",
+   "name": "Coquette",
+   "blurb": "Bows, lace and ballet flats: soft pink and cream, very feminine.",
+   "rules": [
+    "Bows wherever they fit.",
+    "Lace, satin, pleats.",
+    "Ballet flats or Mary Janes."
+   ],
+   "looks": {
+    "woman": [
+     "mj-bow-top",
+     "pp-cream-cardigan",
+     "pp-white-mini",
+     "miu-ballerina",
+     "cdg-big-bow"
+    ]
+   }
+  }
+ ],
+ "items": [
+  {
+   "id": "stussy-crown-tee",
+   "brand": "Stüssy",
+   "name": "Box Crown Tee, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/1905186-BLAC_0.jpg?v=1781188989",
+   "link": "https://cncpts.com/products/stussy-box-crown-tee-black",
+   "price": "$45",
+   "desc": "Stüssy Box Crown Tee, Black"
+  },
+  {
+   "id": "dt-flag-tee",
+   "brand": "Denim Tears",
+   "name": "Flag Logo SS Tee, White",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/Flag-Logo-SS-Tee_White_Front.jpg?v=1786640748",
+   "link": "https://shop-us.doverstreetmarket.com/products/denim-tears-flag-logo-ss-tee-white-fw26tss1933-aw26",
+   "price": "$50",
+   "desc": "Denim Tears Flag Logo SS Tee, White"
+  },
+  {
+   "id": "ro-jumbo-tee",
+   "brand": "Rick Owens",
+   "name": "Jumbo Short Sleeve Tee, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "oversized",
+   "sex": "unisex",
+   "styles": [
+    "opium",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/8052217803792_01_ref.jpg?v=1764198058",
+   "link": "https://cncpts.com/products/rick-owens-jumbo-ss-t-black",
+   "price": "$240",
+   "desc": "Rick Owens Jumbo Short Sleeve Tee, Black"
+  },
+  {
+   "id": "cdg-play-tee",
+   "brand": "Comme des Garçons Play",
+   "name": "Red Emblem T-Shirt, White",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "archive",
+    "minimal",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/AX-T351-051-2_01.jpg?v=1777036451",
+   "link": "https://cncpts.com/products/comme-des-garcons-play-mesh-red-emblem-t-shirt-white",
+   "price": "$151",
+   "desc": "Comme des Garçons Play Red Emblem T-Shirt, White"
+  },
+  {
+   "id": "arc-kragg-ls",
+   "brand": "Arc'teryx",
+   "name": "Kragg SL Cotton Long Sleeve, White",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/X000009536-0175521.jpg?v=1788271167",
+   "link": "https://cncpts.com/products/arcteryx-kragg-sl-cotton-ls-m-white-light",
+   "price": "$70",
+   "desc": "Arc'teryx Kragg SL Cotton Long Sleeve, White"
+  },
+  {
+   "id": "cw-nike-tee",
+   "brand": "Carhartt WIP × Nike",
+   "name": "T-Shirt, Brown",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "workwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/CarharttWIPNikeT-Shirt_WIPHBrown_1.jpg?v=1795106929",
+   "link": "https://cncpts.com/products/carhartt-wip-carhartt-wip-nike-t-shirt-wip-h-brown",
+   "price": "$58",
+   "desc": "Carhartt WIP × Nike T-Shirt, Brown"
+  },
+  {
+   "id": "thrasher-mag-tee",
+   "brand": "Thrasher",
+   "name": "Skate Mag T-Shirt, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "skater",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0732/6056/4797/files/SKATEMAG-BLACK-SHIRT-1.jpg?v=1762441085",
+   "link": "https://shop.thrashermagazine.com/products/skate-mag-t-shirt-black-1",
+   "price": "$32",
+   "desc": "Thrasher Skate Mag T-Shirt, Black"
+  },
+  {
+   "id": "adidas-clot-jersey",
+   "brand": "adidas",
+   "name": "Clot Knt Jersey, Cardboard",
+   "slot": "top",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "blokecore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/KE7069_0.jpg?v=1775659838",
+   "link": "https://cncpts.com/products/adidas-clot-knt-jersey-cardboard",
+   "price": "$150",
+   "desc": "adidas Clot Knt Jersey, Cardboard"
+  },
+  {
+   "id": "jordan-fty-jersey",
+   "brand": "Jordan × Free The Youth",
+   "name": "Football Jersey, White/Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0051/0392/files/jordan_m_j_fty_ftbl_jersey_whiteblack_IQ6237-100_004.jpg?v=1787068361",
+   "link": "https://unionlosangeles.com/products/free-the-youth-x-jordan-football-jersey-white-black",
+   "price": "$150",
+   "desc": "Jordan × Free The Youth Football Jersey, White/Black"
+  },
+  {
+   "id": "cdg-oxford",
+   "brand": "Comme des Garçons Shirt",
+   "name": "Shirt, White Oxford",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "preppy",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260325_01400000000698_504_e152342d-cf76-4945-9258-48cec5ef8083.jpg?v=1779382191",
+   "link": "https://shop-us.doverstreetmarket.com/products/cdg-shirt-forever-cdgs1plc-10-white-oxford",
+   "price": "$427",
+   "desc": "Comme des Garçons Shirt Shirt, White Oxford"
+  },
+  {
+   "id": "dt-oxford-blue",
+   "brand": "Denim Tears",
+   "name": "Oxford Shirt, Blue",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "preppy",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/LSOxfordShirt_Blue_Front.jpg?v=1788881097",
+   "link": "https://shop-us.doverstreetmarket.com/products/denim-tears-ls-oxford-shirt-blue-fw26twl1875-aw26",
+   "price": "$148",
+   "desc": "Denim Tears Oxford Shirt, Blue"
+  },
+  {
+   "id": "ts-flannel",
+   "brand": "Todd Snyder",
+   "name": "Portuguese Flannel Shirt",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "grunge",
+    "workwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0186/1574/files/NOV25_SH7310395_NAVY_FL1_R.jpg?v=1760638650",
+   "link": "https://toddsnyder.com/products/navy-stripe-boxy-flannel-stripe-shirtnavy",
+   "price": "$134",
+   "desc": "Todd Snyder Portuguese Flannel Shirt"
+  },
+  {
+   "id": "stussy-polo",
+   "brand": "Stüssy",
+   "name": "Classic LS Pique Polo, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "preppy",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/1140411_BLAC_1_1.jpg?v=1787158103",
+   "link": "https://shop-us.doverstreetmarket.com/products/stussy-ls-classic-pique-polo-blac-1140411-aw26",
+   "price": "$100",
+   "desc": "Stüssy Classic LS Pique Polo, Black"
+  },
+  {
+   "id": "bal-shirt",
+   "brand": "Balenciaga",
+   "name": "Regular Fit Shirt, White/Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260722_5396964_146.jpg?v=1785172261",
+   "link": "https://shop-us.doverstreetmarket.com/products/balenciaga-regular-fit-shirt-whtblk-a001zstum339040-aw26",
+   "price": "$1350",
+   "desc": "Balenciaga Regular Fit Shirt, White/Black"
+  },
+  {
+   "id": "si-ls-polo",
+   "brand": "Stone Island",
+   "name": "Long Sleeve Polo, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "drip",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260917_1000005403064_068.jpg?v=1790104179",
+   "link": "https://shop-us.doverstreetmarket.com/products/stone-island-ls-polo-black-l2s156100021s0a20-aw26",
+   "price": "$570",
+   "desc": "Stone Island Long Sleeve Polo, Black"
+  },
+  {
+   "id": "dt-thermal",
+   "brand": "Denim Tears",
+   "name": "Wreath Thermal, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "grunge",
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/LSWreathThermal_Black_Front_THUMBNAIL.jpg?v=1790950859",
+   "link": "https://shop-us.doverstreetmarket.com/products/denim-tears-ls-wreath-thermal-black-fw26tkt1760-aw26",
+   "price": "$158",
+   "desc": "Denim Tears Wreath Thermal, Black"
+  },
+  {
+   "id": "pp-art-babytee",
+   "brand": "Princess Polly",
+   "name": "Modern Art Graphic Baby Tee Red",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "y2k",
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-maddie-us2_4c7872d1-e656-4abd-80dc-e2c9c576201e.jpg?v=1779688293",
+   "link": "https://us.princesspolly.com/products/modern-art-graphic-baby-tee-red",
+   "price": "$45",
+   "desc": "Princess Polly Modern Art Graphic Baby Tee Red"
+  },
+  {
+   "id": "pp-dot-babytee",
+   "brand": "Princess Polly",
+   "name": "Elacie Graphic Baby Tee Black Polka Dot",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "y2k",
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-jihan-us2_cee78d2f-3ca1-4d2b-b176-290d9a498dc9.jpg?v=1774310780",
+   "link": "https://us.princesspolly.com/products/elacie-graphic-baby-tee-black-polka-dot",
+   "price": "$14",
+   "desc": "Princess Polly Elacie Graphic Baby Tee Black Polka Dot"
+  },
+  {
+   "id": "vaquera-bra-tee",
+   "brand": "Vaquera",
+   "name": "Bra Baby Tee, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/VAQUERA_3607937083181_1960.jpg?v=1786395620",
+   "link": "https://shop-us.doverstreetmarket.com/products/vaquera-women-bra-baby-tee-black-vaq12t024-1-aw26",
+   "price": "$165",
+   "desc": "Vaquera Bra Baby Tee, Black"
+  },
+  {
+   "id": "bd-envelope-tee",
+   "brand": "Brain Dead",
+   "name": "Ribbed Envelope Baby Tee, Natural",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "clean",
+    "casual",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/Ribbed_Envelope_Baby_Tee_Natural_Front.jpg?v=1793367198",
+   "link": "https://shop-us.doverstreetmarket.com/products/brain-dead-ribbed-envelope-baby-tee-natural-bdpf26t19005222wh02-aw26",
+   "price": "$95",
+   "desc": "Brain Dead Ribbed Envelope Baby Tee, Natural"
+  },
+  {
+   "id": "vw-knot-corset",
+   "brand": "Vivienne Westwood",
+   "name": "Knot Corset, Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "opium",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/260213_5351474_047.jpg?v=1771521954",
+   "link": "https://shop-us.doverstreetmarket.com/products/vivienne-westwood-knot-corset-black-15030046-j00ad-ss26",
+   "price": "$2235",
+   "desc": "Vivienne Westwood Knot Corset, Black"
+  },
+  {
+   "id": "pp-corset",
+   "brand": "Princess Polly",
+   "name": "Scorsese Corset Top Champagne",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-lily-us4_dc3c8890-5786-42d0-aca4-1753a94ba7ff.jpg?v=1781821882",
+   "link": "https://us.princesspolly.com/products/scorsese-corset-top-champagne",
+   "price": "$59",
+   "desc": "Princess Polly Scorsese Corset Top Champagne"
+  },
+  {
+   "id": "pp-lace-cami",
+   "brand": "Princess Polly",
+   "name": "Tovvah Lace Detail Cami Top White",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-paris-us2_89759498-0736-4ef8-8624-e048eba0d95f.jpg?v=1785468050",
+   "link": "https://us.princesspolly.com/products/tovvah-lace-detail-cami-top-white",
+   "price": "$29",
+   "desc": "Princess Polly Tovvah Lace Detail Cami Top White"
+  },
+  {
+   "id": "pp-black-cami",
+   "brand": "Princess Polly",
+   "name": "Sienah Ribbed Lace Cami Top Black",
+   "slot": "top",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-crystal-us2_6c7a6e67-6b4c-44f1-865d-f65f82cf49f7.jpg?v=1783576812",
+   "link": "https://us.princesspolly.com/products/sienah-ribbed-lace-cami-top-black",
+   "price": "$18",
+   "desc": "Princess Polly Sienah Ribbed Lace Cami Top Black"
+  },
+  {
+   "id": "mj-bow-top",
+   "brand": "Marc Jacobs",
+   "name": "Blurred Floral Bow Top, Blue Mist",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260521_5390517_043.jpg?v=1779826388",
+   "link": "https://shop-us.doverstreetmarket.com/products/marc-jacobs-blurred-floral-bow-top-bluemist-2p6rtp005w18-464-aw26",
+   "price": "$198",
+   "desc": "Marc Jacobs Blurred Floral Bow Top, Blue Mist"
+  },
+  {
+   "id": "miu-floral",
+   "brand": "Miu Miu",
+   "name": "Floral Pullover, White",
+   "slot": "top",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/5347821_MIUMIUWPRE_Front.jpg?v=1764019885",
+   "link": "https://shop-us.doverstreetmarket.com/products/miu-miu-pullover-biancoaz-mjna0818zuf0az1-ss26",
+   "price": "$1120",
+   "desc": "Miu Miu Floral Pullover, White"
+  },
+  {
+   "id": "stussy-hoodie",
+   "brand": "Stüssy",
+   "name": "Block Sport Garment Dyed Hoodie, Faded Black",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "oversized",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/1925217_FBLA_1.jpg?v=1790008851",
+   "link": "https://cncpts.com/products/stussy-block-sport-garment-dyed-hoodie-faded-black",
+   "price": "$130",
+   "desc": "Stüssy Block Sport Garment Dyed Hoodie, Faded Black"
+  },
+  {
+   "id": "dt-wreath-hoodie",
+   "brand": "Denim Tears",
+   "name": "Cotton Wreath Hoodie, Grey",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/AOCottonWreathHoodie-Grey-Front.jpg?v=1775827657",
+   "link": "https://shop-us.doverstreetmarket.com/products/denim-tears-cotton-wreath-hoodie-grey-aothd1303-ss26",
+   "price": "$210",
+   "desc": "Denim Tears Cotton Wreath Hoodie, Grey"
+  },
+  {
+   "id": "si-hoodie",
+   "brand": "Stone Island",
+   "name": "Hooded Sweatshirt, Black",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/L2S156100023S0A20-V0029.jpg?v=1796056683",
+   "link": "https://cncpts.com/products/stone-island-hoodie-sweater-black",
+   "price": "$570",
+   "desc": "Stone Island Hooded Sweatshirt, Black"
+  },
+  {
+   "id": "thrasher-flame-hoodie",
+   "brand": "Thrasher",
+   "name": "Flame Hoodie, Black",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "skater",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0732/6056/4797/files/FLAME-LOGO_BLACK-HOODIE-1.jpg?v=1762441132",
+   "link": "https://shop.thrashermagazine.com/products/flame-logo-hood-black",
+   "price": "$76",
+   "desc": "Thrasher Flame Hoodie, Black"
+  },
+  {
+   "id": "mm-eagle-crew",
+   "brand": "Maison Margiela",
+   "name": "Eagle Crewneck Sweater, Charcoal",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260617_5395779_019.jpg?v=1782237458",
+   "link": "https://shop-us.doverstreetmarket.com/products/maison-margiela-crewneck-charcoal-s50hl0078-m13321-001-aw26",
+   "price": "$2150",
+   "desc": "Maison Margiela Eagle Crewneck Sweater, Charcoal"
+  },
+  {
+   "id": "moncler-teddy-cardigan",
+   "brand": "Moncler",
+   "name": "Teddy Cardigan, White",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/MO0939B00017M8931-FRONT_f27e7ef3-3368-4c84-8307-bd1daffdfd87.jpg?v=1764793625",
+   "link": "https://kith.com/products/mo0939b00017m8931",
+   "price": "$1435",
+   "desc": "Moncler Teddy Cardigan, White"
+  },
+  {
+   "id": "pp-cream-cardigan",
+   "brand": "Princess Polly",
+   "name": "Edern Cardigan Cream",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "clean",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-jess-us2_fb89b4b3-03d0-4b09-93f3-2a77b8adef2c.jpg?v=1780354008",
+   "link": "https://us.princesspolly.com/products/edern-cardigan-cream",
+   "price": "$69",
+   "desc": "Princess Polly Edern Cardigan Cream"
+  },
+  {
+   "id": "pp-beige-cardigan",
+   "brand": "Princess Polly",
+   "name": "Trevonn Button Up Knit Cardigan Beige",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-maddie-us0_d07eb40b-ea8d-4265-8a67-06da5f18e81f.jpg?v=1771972213",
+   "link": "https://us.princesspolly.com/products/trevonn-button-up-knit-cardigan-beige",
+   "price": "$69",
+   "desc": "Princess Polly Trevonn Button Up Knit Cardigan Beige"
+  },
+  {
+   "id": "stussy-cardigan",
+   "brand": "Stüssy",
+   "name": "Textured Cardigan, Black",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "indie-sleaze",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/117291-BLAC_0.jpg?v=1781187547",
+   "link": "https://cncpts.com/products/stussy-textured-cardigan-black",
+   "price": "$175",
+   "desc": "Stüssy Textured Cardigan, Black"
+  },
+  {
+   "id": "play-heart-cardigan",
+   "brand": "Comme des Garçons Play",
+   "name": "Small Pink Heart Round Neck Cardigan, Black",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "preppy",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260722_3607937051975_055.jpg?v=1785177975",
+   "link": "https://shop-us.doverstreetmarket.com/products/play-round-neck-cardigan-pink-black-ax-n098-051-1-carry-over",
+   "price": "$339",
+   "desc": "Comme des Garçons Play Small Pink Heart Round Neck Cardigan, Black"
+  },
+  {
+   "id": "sr-ny-quarterzip",
+   "brand": "Sporty & Rich",
+   "name": "Eloi Signature NY Quarter Zip, Medium Heather Gray",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "preppy",
+    "old-money",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/1567/4667/files/01.EloiSignatureNYQuarterZip-MediumHeatherGray_2de66463-fcc8-47b5-b52b-eb091e951f32.png?v=1792719026",
+   "link": "https://sportyandrich.com/products/eloi-signature-ny-quarter-zip-medium-heather-gray-fw26-ski",
+   "price": "$205",
+   "desc": "Sporty & Rich Eloi Signature NY Quarter Zip, Medium Heather Gray"
+  },
+  {
+   "id": "sr-butter-cardigan",
+   "brand": "Sporty & Rich",
+   "name": "Essia Signature Logo Fleece Cardigan, Butter",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "clean",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/1567/4667/files/01.EssiaSignatureLogoFleeceCardigan-Butter.png?v=1793757710",
+   "link": "https://sportyandrich.com/products/essia-signature-logo-fleece-cardigan-butter-fw26-rich-bitch",
+   "price": "$185",
+   "desc": "Sporty & Rich Essia Signature Logo Fleece Cardigan, Butter"
+  },
+  {
+   "id": "drakes-halfzip",
+   "brand": "Drake's",
+   "name": "Navy Cotton Half-Zip Collared Sweatshirt",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/DR2A5M25586-01-250-1.jpg?v=1755857254",
+   "link": "https://drakes.com/products/navy-cotton-half-zip-collared-sweatshirt",
+   "price": "$275",
+   "desc": "Drake's Navy Cotton Half-Zip Collared Sweatshirt"
+  },
+  {
+   "id": "drakes-grey-sweat",
+   "brand": "Drake's",
+   "name": "Grey Melange Cotton Sweatshirt",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "casual",
+    "minimal",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/DR2A5I25587-01-600-1.jpg?v=1757419648",
+   "link": "https://drakes.com/products/grey-melange-cotton-sweatshirt",
+   "price": "$245",
+   "desc": "Drake's Grey Melange Cotton Sweatshirt"
+  },
+  {
+   "id": "stussy-cashmere",
+   "brand": "Stüssy",
+   "name": "Waffle Cashmere Sweater, Ivory",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/imgi_1_117257_IVOR_1_731e6463-8dfb-4690-a4e2-9e0c4b198ffd.jpg?v=1787928265",
+   "link": "https://shop-us.doverstreetmarket.com/products/stussy-waffle-cashmere-sweater-ivor-117257-aw26",
+   "price": "$225",
+   "desc": "Stüssy Waffle Cashmere Sweater, Ivory"
+  },
+  {
+   "id": "prada-vneck",
+   "brand": "Prada",
+   "name": "Cashmere V-Neck Sweater, Indigo",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20261110_8055987199362_040.jpg?v=1795118083",
+   "link": "https://shop-us.doverstreetmarket.com/products/prada-v-neck-pullover-indaco-umf487-60hl-f0589-ss27",
+   "price": "$2350",
+   "desc": "Prada Cashmere V-Neck Sweater, Indigo"
+  },
+  {
+   "id": "ol-fullzip",
+   "brand": "Our Legacy",
+   "name": "Shrunken Fullzip, Obsidian Depth Woolcose Ridge",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "slim",
+   "sex": "man",
+   "styles": [
+    "minimal",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/OUR_LEGACY_16000006278097_7043.jpg?v=1791558636",
+   "link": "https://shop-us.doverstreetmarket.com/products/our-legacy-shrunken-fullzip-obsidian-m4266so-aw26",
+   "price": "$420",
+   "desc": "Our Legacy Shrunken Fullzip, Obsidian Depth Woolcose Ridge"
+  },
+  {
+   "id": "moncler-turtleneck",
+   "brand": "Moncler",
+   "name": "Turtleneck Sweater, Tan",
+   "slot": "mid",
+   "kind": "top",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/MCK20939F00009M1180-FRONT_595da405-8065-4016-83eb-2231f240f45d.jpg?v=1756827953",
+   "link": "https://kith.com/products/mck20939f00009m1180",
+   "price": "$810",
+   "desc": "Moncler Turtleneck Sweater, Tan"
+  },
+  {
+   "id": "kith-alonzo-denim",
+   "brand": "Kith",
+   "name": "Alonzo Denim Jacket, Washed Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "casual",
+    "workwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/KHM011124-027-Front.jpg?v=1774981494",
+   "link": "https://kith.com/products/khm011124-027",
+   "price": "$245",
+   "desc": "Kith Alonzo Denim Jacket, Washed Black"
+  },
+  {
+   "id": "dt-ma1",
+   "brand": "Denim Tears",
+   "name": "MA-1 Bomber Jacket, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/MA-1BomberJacket-Black-Front.jpg?v=1775138651",
+   "link": "https://shop-us.doverstreetmarket.com/products/denim-tears-ma-1-bomber-jacket-black-ss26ocb1185-ss26",
+   "price": "$398",
+   "desc": "Denim Tears MA-1 Bomber Jacket, Black"
+  },
+  {
+   "id": "stussy-puffer",
+   "brand": "Stüssy",
+   "name": "Midweight Puffer, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/115855_BLAC_1_1.jpg?v=1757517159",
+   "link": "https://shop-us.doverstreetmarket.com/products/stussy-midweight-puffer-blac-115855-aw25",
+   "price": "$225",
+   "desc": "Stüssy Midweight Puffer, Black"
+  },
+  {
+   "id": "arc-beta",
+   "brand": "Arc'teryx",
+   "name": "Beta Jacket, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "gorpcore",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/X000010511-002291_0.jpg?v=1777036262",
+   "link": "https://cncpts.com/products/arcteryx-beta-jacket-m-black",
+   "price": "$400",
+   "desc": "Arc'teryx Beta Jacket, Black"
+  },
+  {
+   "id": "arc-alpha-sv",
+   "brand": "Arc'teryx",
+   "name": "Alpha SV Jacket in Sea Salt/Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0624/0605/files/NOTRE-CHICAGO-Arc_Teryx-AlphaSVJcketinSeasalt-Black-207814.jpg?v=1787060200",
+   "link": "https://notre-shop.com/products/alpha-sv-jacket-in-sea-salt-black",
+   "price": "$900",
+   "desc": "Arc'teryx Alpha SV Jacket in Sea Salt/Black"
+  },
+  {
+   "id": "tnf-nuptse",
+   "brand": "The North Face",
+   "name": "Leather Pack 1996 Nuptse Jacket, Bottle Green",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/NF0A8NTFNLW.jpg?v=1796309810",
+   "link": "https://cncpts.com/products/the-north-face-leather-pack-1996-nuptse-jacket-bottle-green",
+   "price": "$1200",
+   "desc": "The North Face Leather Pack 1996 Nuptse Jacket, Bottle Green"
+  },
+  {
+   "id": "moncler-coligny",
+   "brand": "Moncler",
+   "name": "Coligny Jacket, Brown",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "drip",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/MCK20931A0013954AM6-FRONT_d7df9d37-61fd-4776-bf52-e408681ffc95.jpg?v=1756827960",
+   "link": "https://kith.com/products/mck20931a0013954am6",
+   "price": "$1910",
+   "desc": "Moncler Coligny Jacket, Brown"
+  },
+  {
+   "id": "si-parka",
+   "brand": "Stone Island",
+   "name": "Short Parka, Military Green",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "drip",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/L1S154100012-S0299V005G_0.jpg?v=1772134218",
+   "link": "https://cncpts.com/products/stone-island-short-parka-military-green",
+   "price": "$945",
+   "desc": "Stone Island Short Parka, Military Green"
+  },
+  {
+   "id": "ro-hollywood",
+   "brand": "Rick Owens",
+   "name": "Hollywood Flight, Dark Pearl",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260923_5398798_065.jpg?v=1790615216",
+   "link": "https://shop-us.doverstreetmarket.com/products/rick-owens-hollywood-flight-drkpearl-ru02f4760-lshcs-4871-aw26",
+   "price": "$7920",
+   "desc": "Rick Owens Hollywood Flight, Dark Pearl"
+  },
+  {
+   "id": "stussy-garage",
+   "brand": "Stüssy",
+   "name": "Garage Jacket Cracked Leather, White",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "indie-sleaze",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/115928_WICR_1.jpg?v=1771605088",
+   "link": "https://shop-us.doverstreetmarket.com/products/stussy-garage-jacket-cracked-leather-wicr-115928-ss26",
+   "price": "$550",
+   "desc": "Stüssy Garage Jacket Cracked Leather, White"
+  },
+  {
+   "id": "pp-napoleon-leather",
+   "brand": "Princess Polly",
+   "name": "Napoleon Faux Leather Jacket Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "opium",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/1-modelinfo-claire-us4_b014ffd0-eebb-4d09-9d03-2839afa1ea7f.jpg?v=1756272001",
+   "link": "https://us.princesspolly.com/products/napoleon-faux-leather-jacket-black",
+   "price": "$115",
+   "desc": "Princess Polly Napoleon Faux Leather Jacket Black"
+  },
+  {
+   "id": "cdg-trench",
+   "brand": "Black Comme des Garçons",
+   "name": "Trench Coat, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "archive",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/1O-C001-052-1-BLACK.jpg?v=1756393606",
+   "link": "https://shop-us.doverstreetmarket.com/products/black-cdg-unisex-coat-black-1o-c001-052-1-ss25",
+   "price": "$1890",
+   "desc": "Black Comme des Garçons Trench Coat, Black"
+  },
+  {
+   "id": "pp-westwind-trench",
+   "brand": "Princess Polly",
+   "name": "Westwind Trench Coat Natural",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-claire-us4_10.jpg?v=1786941011",
+   "link": "https://us.princesspolly.com/products/westwind-trench-coat-natural",
+   "price": "$105",
+   "desc": "Princess Polly Westwind Trench Coat Natural"
+  },
+  {
+   "id": "ganni-blazer",
+   "brand": "GANNI",
+   "name": "Bonded Crepe Cropped Blazer, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "clean",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/A1020021.jpg?v=1792083052",
+   "link": "https://cncpts.com/products/ganni-bonded-crepe-cropped-blazer-black",
+   "price": "$202",
+   "desc": "GANNI Bonded Crepe Cropped Blazer, Black"
+  },
+  {
+   "id": "vaquera-blazer",
+   "brand": "Vaquera",
+   "name": "Slouchy Blazer, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "oversized",
+   "sex": "woman",
+   "styles": [
+    "archive",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260407_5377320_176.jpg?v=1775841033",
+   "link": "https://shop-us.doverstreetmarket.com/products/vaquera-women-slouchy-blazer-woven-black-vaq11j002-ss26",
+   "price": "$985",
+   "desc": "Vaquera Slouchy Blazer, Black"
+  },
+  {
+   "id": "ol-halt-blazer",
+   "brand": "Our Legacy",
+   "name": "Halt Blazer, Phase Stripe Motion Woolcot",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "minimal",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/OUR_LEGACY_16000006277726_3194.jpg?v=1789480295",
+   "link": "https://shop-us.doverstreetmarket.com/products/our-legacy-halt-blazer-phstripe-m4260hps-aw26",
+   "price": "$1020",
+   "desc": "Our Legacy Halt Blazer, Phase Stripe Motion Woolcot"
+  },
+  {
+   "id": "cdg-blazer",
+   "brand": "Comme des Garçons Homme Plus",
+   "name": "Blazer, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0051/0392/files/comme_des_garcon_homme_plus_wool_blazer_PR-J032-051_003.jpg?v=1789102515",
+   "link": "https://unionlosangeles.com/products/comme-des-garcons-homme-plus-blazer-pr-j032-051-black",
+   "price": "$1678",
+   "desc": "Comme des Garçons Homme Plus Blazer, Black"
+  },
+  {
+   "id": "drakes-tweed",
+   "brand": "Drake's",
+   "name": "Brown Herringbone Tweed Woodward Jacket",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/DR2A1B26579-01300autumn-3.jpg?v=1790186089",
+   "link": "https://drakes.com/products/brown-herringbone-tweed-woodward-jacket",
+   "price": "$695",
+   "desc": "Drake's Brown Herringbone Tweed Woodward Jacket"
+  },
+  {
+   "id": "drakes-chore",
+   "brand": "Drake's",
+   "name": "Indigo Dyed Chore Jacket",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "workwear",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/IndigoStillLife26_06_10108792_b6d5619c-a7f1-4442-9adc-d6276613c12a.jpg?v=1786031663",
+   "link": "https://drakes.com/products/indigo-dyed-chore-jacket",
+   "price": "$595",
+   "desc": "Drake's Indigo Dyed Chore Jacket"
+  },
+  {
+   "id": "drakes-waxed",
+   "brand": "Drake's",
+   "name": "Green Waxed Coverall Jacket",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "workwear",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0640/6121/0837/files/21591-03OTB.jpg?v=1795520959",
+   "link": "https://drakes.com/products/green-waxed-coverall-jacket",
+   "price": "$695",
+   "desc": "Drake's Green Waxed Coverall Jacket"
+  },
+  {
+   "id": "needles-track-jacket",
+   "brand": "Needles",
+   "name": "Tricot Sateen Track Jacket, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "streetwear",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/NEESX217-B-FRONT_955ea333-85be-4716-8cdf-82a0a2ddcd56.jpg?v=1780432968",
+   "link": "https://kith.com/products/neesx217-b",
+   "price": "$204",
+   "desc": "Needles Tricot Sateen Track Jacket, Black"
+  },
+  {
+   "id": "jordan-fty-track",
+   "brand": "Jordan × Free The Youth",
+   "name": "Track Jacket, Black",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "blokecore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0051/0392/files/082626_APRESSE_BETTERWITHAGE10172.jpg?v=1787894607",
+   "link": "https://unionlosangeles.com/products/jordan-brand-m-j-fty-track-jkt-black",
+   "price": "$160",
+   "desc": "Jordan × Free The Youth Track Jacket, Black"
+  },
+  {
+   "id": "thrasher-coach",
+   "brand": "Thrasher",
+   "name": "Pentagram Coach Jacket, Maroon",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0732/6056/4797/files/PENTAGRAM_COACH_MAROON_Front.jpg?v=1763755532",
+   "link": "https://shop.thrashermagazine.com/products/thrasher-pentagram-coach-jacket-maroon",
+   "price": "$64",
+   "desc": "Thrasher Pentagram Coach Jacket, Maroon"
+  },
+  {
+   "id": "sacai-sherpa",
+   "brand": "Sacai × Levi's",
+   "name": "Sherpa Jacket, Rigid Indigo",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "workwear",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/MT_008BG-0003_GLO_CL_FV_1.jpg?v=1790693446",
+   "link": "https://shop-us.doverstreetmarket.com/products/sacai-levis-mens-sherpa-jacket-indigo-26-04005m-aw26",
+   "price": "$790",
+   "desc": "Sacai × Levi's Sherpa Jacket, Rigid Indigo"
+  },
+  {
+   "id": "meshki-suede-bomber",
+   "brand": "Meshki",
+   "name": "Rudy Suede Bomber Jacket, Sand",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "clean",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0017/7920/4211/files/250131_Meshki_SH06_13231.jpg?v=1788495812",
+   "link": "https://meshki.us/products/rudy-faux-leather-bomber-jacket-sand",
+   "price": "$89",
+   "desc": "Meshki Rudy Suede Bomber Jacket, Sand"
+  },
+  {
+   "id": "motel-suede",
+   "brand": "Motel Rocks",
+   "name": "Mandy Jacket in Faux Suede Walnut",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/1444/3082/files/MANDY-JACKET-FAUX-SUEDE-WALNUT27272732_5bf2ebdc-16bd-4ca7-97b9-d7f34d2e0e81.jpg?v=1770602424",
+   "link": "https://motelrocks.com/products/mandy-jacket-faux-suede-walnut-04",
+   "price": "$65",
+   "desc": "Motel Rocks Mandy Jacket in Faux Suede Walnut"
+  },
+  {
+   "id": "edikted-leather",
+   "brand": "Edikted",
+   "name": "Mori Oversized Faux Leather Jacket",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "oversized",
+   "sex": "woman",
+   "styles": [
+    "y2k",
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0467/4148/7783/files/Edikted_Lookbook_10_09_202497875_635ae3cd-10a9-49d9-b1c0-716fa8e42651.jpg?v=1762184004",
+   "link": "https://edikted.com/products/s14833_brown",
+   "price": "$104",
+   "desc": "Edikted Mori Oversized Faux Leather Jacket"
+  },
+  {
+   "id": "sr-polar-fleece",
+   "brand": "Sporty & Rich",
+   "name": "Ezia Serif Logo Zipped Polar Fleece, Dark Navy/White",
+   "slot": "outer",
+   "kind": "outer",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/1567/4667/files/01.EziaSerifLogoZippedPolarFleece-DarkNavy_Whitecopie.png?v=1790004687",
+   "link": "https://sportyandrich.com/products/ezia-serif-logo-zipped-polar-fleece-dark-navy-white-fw26-menswear-prep",
+   "price": "$255",
+   "desc": "Sporty & Rich Ezia Serif Logo Zipped Polar Fleece, Dark Navy/White"
+  },
+  {
+   "id": "nsb-ishod-cargo",
+   "brand": "Nike SB",
+   "name": "Ishod Cargo Pants, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/AURORA_IF0659-010_PHSFM001-2000.jpg?v=1774533117",
+   "link": "https://cncpts.com/products/nike-nike-sb-black-1",
+   "price": "$155",
+   "desc": "Nike SB Ishod Cargo Pants, Black"
+  },
+  {
+   "id": "kith-bristol-cargo",
+   "brand": "Kith",
+   "name": "Wrinkle Nylon Bristol Cargo Pant, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "techwear",
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/KHM061358-001-Front.jpg?v=1755618419",
+   "link": "https://kith.com/products/khm061358-001",
+   "price": "$190",
+   "desc": "Kith Wrinkle Nylon Bristol Cargo Pant, Black"
+  },
+  {
+   "id": "pp-hudsen-cargo",
+   "brand": "Princess Polly",
+   "name": "Hudsen Cargo Pants Khaki",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "streetwear",
+    "y2k",
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-olivia-us2_5107caf7-31d8-4764-ae6c-5eb1644bfd33.jpg?v=1788842477",
+   "link": "https://us.princesspolly.com/products/hudsen-cargo-pants-khaki",
+   "price": "$79",
+   "desc": "Princess Polly Hudsen Cargo Pants Khaki"
+  },
+  {
+   "id": "ro-geth",
+   "brand": "Rick Owens",
+   "name": "Geth Jeans, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "man",
+   "styles": [
+    "opium",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260811_5398793_449.jpg?v=1787238604",
+   "link": "https://shop-us.doverstreetmarket.com/products/rick-owens-geth-jeans-black-ru02f4333-wwh-9-aw26",
+   "price": "$1635",
+   "desc": "Rick Owens Geth Jeans, Black"
+  },
+  {
+   "id": "ro-geth-w",
+   "brand": "Rick Owens",
+   "name": "Geth Jeans, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260716_5398868_133.jpg?v=1784581957",
+   "link": "https://shop-us.doverstreetmarket.com/products/rick-owens-geth-jeans-black-rp02f5350-mor-9-aw26",
+   "price": "$1070",
+   "desc": "Rick Owens Geth Jeans, Black"
+  },
+  {
+   "id": "bal-dring-cargo",
+   "brand": "Balenciaga",
+   "name": "D-ring Cargo Pants, Lightweight Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/eCom-857225TQW541071_Y.jpg?v=1769796356",
+   "link": "https://shop-us.doverstreetmarket.com/products/balenciaga-d-ring-cargo-pants-ltblack-857225tqw541071-ss26",
+   "price": "$3150",
+   "desc": "Balenciaga D-ring Cargo Pants, Lightweight Black"
+  },
+  {
+   "id": "bal-barrel",
+   "brand": "Balenciaga",
+   "name": "Barrel Pants, Brown",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "drip",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260723_5396951_042.jpg?v=1785179385",
+   "link": "https://shop-us.doverstreetmarket.com/products/balenciaga-barrel-pants-brown-a001z8tup222135-aw26",
+   "price": "$1590",
+   "desc": "Balenciaga Barrel Pants, Brown"
+  },
+  {
+   "id": "cw-double-knee",
+   "brand": "Carhartt WIP",
+   "name": "Double Knee Pant, Cozy Blue",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "workwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/4068584409639_0.jpg?v=1779217825",
+   "link": "https://cncpts.com/products/carhartt-wip-double-knee-pant-cozy-blue-stone-canvas",
+   "price": "$198",
+   "desc": "Carhartt WIP Double Knee Pant, Cozy Blue"
+  },
+  {
+   "id": "dickies-874",
+   "brand": "Dickies × Our Legacy",
+   "name": "874 Work Pants, Washed Brown",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "workwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/WS0A8D37WBR_1.jpg?v=1787754199",
+   "link": "https://shop-us.doverstreetmarket.com/products/our-legacy-work-shop-work-shop-874-pant-washbrwn-ws0a8d37wbr-aw26",
+   "price": "$240",
+   "desc": "Dickies × Our Legacy 874 Work Pants, Washed Brown"
+  },
+  {
+   "id": "gramicci-pant",
+   "brand": "Gramicci",
+   "name": "Pant, Double Navy",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/GRA-G102-OGT-DN-FRONT_9f2127d4-7726-41cd-9460-68ae75bb636b.jpg?v=1776115378",
+   "link": "https://kith.com/products/gra-g102-ogt-dn",
+   "price": "$60",
+   "desc": "Gramicci Pant, Double Navy"
+  },
+  {
+   "id": "gramicci-wr-cargo",
+   "brand": "Gramicci",
+   "name": "WR Cargo Pant, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/G6FM-P043-BLK-Detail.jpg?v=1791905168",
+   "link": "https://kith.com/products/g6fm-p043-blk",
+   "price": "$170",
+   "desc": "Gramicci WR Cargo Pant, Black"
+  },
+  {
+   "id": "y3-pant",
+   "brand": "Y-3",
+   "name": "Soft Pant, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/BS3506.jpg?v=1788828577",
+   "link": "https://cncpts.com/products/adidas-y-3-y-3-m-sft-pant-utiblk",
+   "price": "$250",
+   "desc": "Y-3 Soft Pant, Black"
+  },
+  {
+   "id": "needles-track-pant",
+   "brand": "Needles",
+   "name": "Tricot Sateen Track Pant, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "streetwear",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/NEESX218-B-FRONT_4d6e3f76-f9df-4cf7-baff-cd13b6cd5940.jpg?v=1780432966",
+   "link": "https://kith.com/products/neesx218-b",
+   "price": "$177",
+   "desc": "Needles Tricot Sateen Track Pant, Black"
+  },
+  {
+   "id": "ald-denim",
+   "brand": "Aimé Leon Dore",
+   "name": "Relaxed Fit Denim",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "casual",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0302/7829/files/AimeLeonDore699cb9677ec151699cb9677eddc.44603597699cb9677eddc.jpg?v=1771879119",
+   "link": "https://aimeleondore.com/products/relaxed-fit-5-pocket-denim-pant-5",
+   "price": "$300",
+   "desc": "Aimé Leon Dore Relaxed Fit Denim"
+  },
+  {
+   "id": "levis-straight",
+   "brand": "Levi's",
+   "name": "Sky High Farm Goods Straight Jeans, Mid Indigo",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "casual",
+    "indie-sleaze",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/26_H2_LEVIS_SHF_WB_005S5-0000_GLO_CL_FV.jpg?v=1784661357",
+   "link": "https://shop-us.doverstreetmarket.com/products/levis-shfu-straight-jeans-ltstone-005s5-0000-aw26",
+   "price": "$145",
+   "desc": "Levi's Sky High Farm Goods Straight Jeans, Mid Indigo"
+  },
+  {
+   "id": "levis-loose",
+   "brand": "Levi's",
+   "name": "Sky High Farm Goods Loose Jeans, Midstone",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "man",
+   "styles": [
+    "skater",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/26_H2_LEVIS_SHF_MB_005S3-0000_GLO_CL_FV.jpg?v=1784661223",
+   "link": "https://shop-us.doverstreetmarket.com/products/levis-shfu-loose-jeans-resinrin-005s3-0000-aw26",
+   "price": "$145",
+   "desc": "Levi's Sky High Farm Goods Loose Jeans, Midstone"
+  },
+  {
+   "id": "ol-carlson",
+   "brand": "Our Legacy",
+   "name": "Carlson Cut, Alley Cat Wash",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/imgi_1_15829_115873d227-m4265ca_1-1-rtail-big.jpg?v=1787069186",
+   "link": "https://shop-us.doverstreetmarket.com/products/our-legacy-carlson-cut-alleycat-m4265ca-aw26",
+   "price": "$630",
+   "desc": "Our Legacy Carlson Cut, Alley Cat Wash"
+  },
+  {
+   "id": "sacai-wide",
+   "brand": "Sacai × Levi's",
+   "name": "Belted Wide Pants, Washed Indigo",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "unisex",
+   "styles": [
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/MB_008BK-0002_GLO_CL_FV.jpg?v=1790693346",
+   "link": "https://shop-us.doverstreetmarket.com/products/sacai-levis-wide-pants-blue-26-01142s-aw26",
+   "price": "$390",
+   "desc": "Sacai × Levi's Belted Wide Pants, Washed Indigo"
+  },
+  {
+   "id": "cdg-backpile",
+   "brand": "Comme des Garçons Homme Plus",
+   "name": "Gloss Finish Pants, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0051/0392/files/comme_des_garcon_homme_plus_mens_backpile_gloss_finish_pants_PR-T002-051_001.jpg?v=1789102710",
+   "link": "https://unionlosangeles.com/products/comme-des-garcons-homme-plus-backpile-gloss-finish-pants-pr-t002-051-black",
+   "price": "$445",
+   "desc": "Comme des Garçons Homme Plus Gloss Finish Pants, Black"
+  },
+  {
+   "id": "moncler-trousers",
+   "brand": "Moncler",
+   "name": "Trousers, White",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/MO2A00026-598R1-041-FRONT_60bbe532-3973-431d-873f-a44947a4ec02.jpg?v=1756227999",
+   "link": "https://kith.com/products/mo2a00026-598r1-041",
+   "price": "$654",
+   "desc": "Moncler Trousers, White"
+  },
+  {
+   "id": "pp-super-baggy",
+   "brand": "Princess Polly",
+   "name": "Charlotta Low Rise Super Baggy Jeans Mid Blue",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "y2k",
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-kiana-us2_72dfb109-495b-4749-81e2-72d416e967e1.jpg?v=1786428441",
+   "link": "https://us.princesspolly.com/products/charlotta-mid-rise-relaxed-jeans-mid-blue",
+   "price": "$36",
+   "desc": "Princess Polly Charlotta Low Rise Super Baggy Jeans Mid Blue"
+  },
+  {
+   "id": "pp-top-model",
+   "brand": "Lioness",
+   "name": "Top Model Low Rise Straight Leg Jeans Porcelain",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "casual",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-yumi-us2_3d1c1546-66a1-45d8-9109-3fcab75c644c.jpg?v=1788499742",
+   "link": "https://us.princesspolly.com/products/top-model-jeans-porcelain",
+   "price": "$44",
+   "desc": "Lioness Top Model Low Rise Straight Leg Jeans Porcelain"
+  },
+  {
+   "id": "pp-naylor-wide",
+   "brand": "Princess Polly",
+   "name": "Naylor Mid Rise Wide Leg Jeans Mid Blue Wash",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "relaxed",
+   "sex": "woman",
+   "styles": [
+    "casual",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-jihan-us2_7e0b2bd3-7bdb-45af-8546-5b6fef692f04.jpg?v=1773985233",
+   "link": "https://us.princesspolly.com/products/naylor-mid-rise-wide-leg-jeans-mid-blue-wash",
+   "price": "$34",
+   "desc": "Princess Polly Naylor Mid Rise Wide Leg Jeans Mid Blue Wash"
+  },
+  {
+   "id": "pp-pinstripe-flare",
+   "brand": "Princess Polly",
+   "name": "Kinkirk Flared Pants Grey Pinstripe",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money",
+    "clean",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-saskia-us2_79676933-fa71-4f52-84be-3aefe8ecd0d0.jpg?v=1725514600",
+   "link": "https://us.princesspolly.com/products/kinkirk-flared-pants-grey-pinstripe",
+   "price": "$69",
+   "desc": "Princess Polly Kinkirk Flared Pants Grey Pinstripe"
+  },
+  {
+   "id": "pp-denim-mini",
+   "brand": "Princess Polly",
+   "name": "Warna Low Rise Denim Mini Skirt Dark Wash",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "y2k",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/1-modelinfo-crystal-us2_7aad0aa4-245d-400d-b158-2722d4d957b1.jpg?v=1789707932",
+   "link": "https://us.princesspolly.com/products/warna-low-rise-denim-mini-skirt-dark-wash",
+   "price": "$49",
+   "desc": "Princess Polly Warna Low Rise Denim Mini Skirt Dark Wash"
+  },
+  {
+   "id": "pp-white-mini",
+   "brand": "Princess Polly",
+   "name": "Selby Mini Skirt White",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/products/0-modelinfo-Amelia-us2_f4754e29-32c0-4b4d-b1ad-4580482e0bf7.jpg?v=1715020365",
+   "link": "https://us.princesspolly.com/products/eco-viscose-selby-mini-skirt-white",
+   "price": "$12",
+   "desc": "Princess Polly Selby Mini Skirt White"
+  },
+  {
+   "id": "shushu-pleated",
+   "brand": "Shushu/Tong",
+   "name": "Pleated Mini Skirt, Navy",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "preppy",
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20261015_40094266000100__pleatedminiskirt_1020_4b83155f-0c08-4c3e-bd69-70129e7269a2.jpg?v=1794412896",
+   "link": "https://shop-us.doverstreetmarket.com/products/shushu-tong-w-main-pleated-mini-skirt-navy-mwdfsk09btw180na100-aw26",
+   "price": "$495",
+   "desc": "Shushu/Tong Pleated Mini Skirt, Navy"
+  },
+  {
+   "id": "kei-pleated",
+   "brand": "Kei Ninomiya",
+   "name": "Pleated Skirt, Black",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "archive",
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260317_5377634_182.jpg?v=1774284885",
+   "link": "https://shop-us.doverstreetmarket.com/products/dsm-kei-ninomiya-pleated-skirt-black-dsm01s001-1-ss26",
+   "price": "$645",
+   "desc": "Kei Ninomiya Pleated Skirt, Black"
+  },
+  {
+   "id": "miu-plaid",
+   "brand": "Miu Miu",
+   "name": "Plaid Skirt, Grey",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "drip",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/5347814_MIUMIUWPRE_Front_c265b508-337b-4b11-a14a-2e53f50bee64.jpg?v=1776954455",
+   "link": "https://shop-us.doverstreetmarket.com/products/miu-miu-skirt-grigione-mg251818zqf0bd9-ss26",
+   "price": "$1620",
+   "desc": "Miu Miu Plaid Skirt, Grey"
+  },
+  {
+   "id": "pp-lace-maxi",
+   "brand": "Princess Polly",
+   "name": "Odiana Lace Tiered Maxi Skirt Cream",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-monique-us2_c01cc8ac-ac2c-4584-95e2-ccbd2b35558a.jpg?v=1793316398",
+   "link": "https://us.princesspolly.com/products/odiana-lace-tiered-maxi-skirt-cream",
+   "price": "$75",
+   "desc": "Princess Polly Odiana Lace Tiered Maxi Skirt Cream"
+  },
+  {
+   "id": "pp-suede-midi",
+   "brand": "Princess Polly",
+   "name": "Sorevi Faux Suede Midi Skirt Beige",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0-modelinfo-josey-us2_6976b230-9ea6-40a3-8372-9267d885ca72.jpg?v=1793768401",
+   "link": "https://us.princesspolly.com/products/sorevi-faux-suede-midi-skirt-beige",
+   "price": "$65",
+   "desc": "Princess Polly Sorevi Faux Suede Midi Skirt Beige"
+  },
+  {
+   "id": "bal-godet",
+   "brand": "Balenciaga",
+   "name": "Godet Maxi Skirt, Navy",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "drip",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/eCom-856906TTW648074_F.jpg?v=1769796041",
+   "link": "https://shop-us.doverstreetmarket.com/products/balenciaga-godet-maxi-skirt-navy-856906ttw648074-ss26",
+   "price": "$1990",
+   "desc": "Balenciaga Godet Maxi Skirt, Navy"
+  },
+  {
+   "id": "gg-pleated",
+   "brand": "Golden Goose",
+   "name": "Wool Pleated Mini Skirt, Brown",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "old-money",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/8058807012698_01_ref.jpg?v=1763759389",
+   "link": "https://cncpts.com/products/golden-goose-journey-ws-pleated-skirt-brown-beige",
+   "price": "$232",
+   "desc": "Golden Goose Wool Pleated Mini Skirt, Brown"
+  },
+  {
+   "id": "ganni-draped",
+   "brand": "GANNI",
+   "name": "Printed Draped Mini Skirt, Phantom",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/5714667811026_01.jpg?v=1766068535",
+   "link": "https://cncpts.com/products/ganni-printed-stretch-cotton-draped-mini-skirt-phantom",
+   "price": "$130",
+   "desc": "GANNI Printed Draped Mini Skirt, Phantom"
+  },
+  {
+   "id": "pp-pleated-denim",
+   "brand": "Princess Polly",
+   "name": "Debera Pleated Mini Skirt Mid Blue Wash",
+   "slot": "bottom",
+   "kind": "bottom",
+   "fit": "slim",
+   "sex": "woman",
+   "styles": [
+    "grunge",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/1-modelinfo-olivia-us2_3012309e-d0af-44e9-a368-a2c5f651472f.jpg?v=1768371768",
+   "link": "https://us.princesspolly.com/products/debera-pleated-mini-skirt-skirt-mid-blue-wash",
+   "price": "$15",
+   "desc": "Princess Polly Debera Pleated Mini Skirt Mid Blue Wash"
+  },
+  {
+   "id": "nsb-dunk",
+   "brand": "Nike SB",
+   "name": "Dunk Low Pro, Mineral Slate",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/HQ1625300_0.jpg?v=1775484513",
+   "link": "https://cncpts.com/products/nike-sb-dunk-low-pro-mineral-slate-dark-raisin-particle-rose",
+   "price": "$120",
+   "desc": "Nike SB Dunk Low Pro, Mineral Slate"
+  },
+  {
+   "id": "aj1-royal",
+   "brand": "Jordan",
+   "name": "Air Jordan 1 High OG, Royal / Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/download_3.jpg?v=1791385343",
+   "link": "https://kith.com/products/joriq5495-005",
+   "price": "$185",
+   "desc": "Jordan Air Jordan 1 High OG, Royal / Black"
+  },
+  {
+   "id": "samba-black",
+   "brand": "adidas",
+   "name": "Samba OG, Core Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "casual",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AAKJ9997AdidasSambaOgCoreBlackCoreBlackCoreBlack_361.jpg?v=1785515565",
+   "link": "https://kith.com/products/aakj9997",
+   "price": "$110",
+   "desc": "adidas Samba OG, Core Black"
+  },
+  {
+   "id": "samba-white",
+   "brand": "adidas",
+   "name": "Samba OG Sneaker in White/Green",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "casual",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0624/0605/files/NOTRE-CHICAGO-Adidas-SambaOGWinOWhite-Green-Gold-IH3983-201702.jpg?v=1775320872",
+   "link": "https://notre-shop.com/products/samba-og-sneaker-in-white-green",
+   "price": "$100",
+   "desc": "adidas Samba OG Sneaker in White/Green"
+  },
+  {
+   "id": "nb-990-grey",
+   "brand": "New Balance",
+   "name": "990v4 Made in USA, Grey",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "casual",
+    "gorpcore",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/U990GR4_01.jpg?v=1769784894",
+   "link": "https://cncpts.com/products/new-balance-made-in-usa-990v4-grey-grey-006-white",
+   "price": "$185",
+   "desc": "New Balance 990v4 Made in USA, Grey"
+  },
+  {
+   "id": "asics-kayano",
+   "brand": "Asics",
+   "name": "Gel-Kayano 14, White/Light Sage",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "y2k",
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/1203A537-117_0.jpg?v=1787323741",
+   "link": "https://cncpts.com/products/asics-gel-kayano-14-white-light-sage",
+   "price": "$165",
+   "desc": "Asics Gel-Kayano 14, White/Light Sage"
+  },
+  {
+   "id": "salomon-xt6",
+   "brand": "Salomon",
+   "name": "XT-6 GTX, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/imgi_1_PNG-2000px-max-72dpi_2.jpg?v=1790083299",
+   "link": "https://shop-us.doverstreetmarket.com/products/salomon-xt-6-gtx-blkicypk-l49215600-aw26",
+   "price": "$200",
+   "desc": "Salomon XT-6 GTX, Black"
+  },
+  {
+   "id": "salomon-xt4",
+   "brand": "Salomon",
+   "name": "XT-4 OG Recon, Black/Bluing",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore",
+    "techwear"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/L49163000_01.jpg?v=1767139522",
+   "link": "https://cncpts.com/products/salomon-xt-4-og-recon-black-black-bluing",
+   "price": "$200",
+   "desc": "Salomon XT-4 OG Recon, Black/Bluing"
+  },
+  {
+   "id": "cp-achilles",
+   "brand": "Common Projects",
+   "name": "Original Achilles Low, White",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "minimal",
+    "clean",
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/CP1528-0506CommonProjectsOriginalAchillesLowWhite_3451.jpg?v=1746019673",
+   "link": "https://kith.com/products/cp1528-0506",
+   "price": "$565",
+   "desc": "Common Projects Original Achilles Low, White"
+  },
+  {
+   "id": "mm-replica",
+   "brand": "Maison Margiela",
+   "name": "Replica Sneakers, Off White",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "archive",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260630_5395836_474.jpg?v=1783441306",
+   "link": "https://shop-us.doverstreetmarket.com/products/maison-margiela-sneakers-offwhite-s57ws0236-p1895-101-aw26",
+   "price": "$850",
+   "desc": "Maison Margiela Replica Sneakers, Off White"
+  },
+  {
+   "id": "tabi-ballerina",
+   "brand": "Maison Margiela",
+   "name": "Tabi Ballerina, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "archive",
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/S58WZ0127P3753T8013MargielaTabiBallerinaNewNappaSoftLeatherBlack_217.jpg?v=1776352576",
+   "link": "https://kith.com/products/s58wz0127p3753t8013",
+   "price": "$1050",
+   "desc": "Maison Margiela Tabi Ballerina, Black"
+  },
+  {
+   "id": "bal-runner",
+   "brand": "Balenciaga",
+   "name": "Runner, Grey / Navy / Light Blue",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/BL772774W3RMU1044RunnerMeshGreyNavyLightBlue_0597.jpg?v=1770909206",
+   "link": "https://kith.com/products/bl772774w3rmu1044",
+   "price": "$595",
+   "desc": "Balenciaga Runner, Grey / Navy / Light Blue"
+  },
+  {
+   "id": "bal-triple-s",
+   "brand": "Balenciaga",
+   "name": "Triple S.2, Black / Dark Grey",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "drip",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/865849WTRS21011_F.jpg?v=1776449663",
+   "link": "https://kith.com/products/bl865849wtrs21011",
+   "price": "$545",
+   "desc": "Balenciaga Triple S.2, Black / Dark Grey"
+  },
+  {
+   "id": "ro-geobasket",
+   "brand": "Rick Owens",
+   "name": "Geobaskets, Black / Milk",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "opium",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/BG02F7897_LMU_911_01.jpg?v=1793126567",
+   "link": "https://kith.com/products/ricbg02f7897lmu911",
+   "price": "$840",
+   "desc": "Rick Owens Geobaskets, Black / Milk"
+  },
+  {
+   "id": "ro-low-sneaks",
+   "brand": "Rick Owens",
+   "name": "Low Sneaks, Dark Dust / Milk",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "opium",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/RICRU02F4891LCO7811RickOwensLowSneaksDrkdustMilkMilk_36.jpg?v=1783693431",
+   "link": "https://kith.com/products/ricru02f4891lco7811",
+   "price": "$663",
+   "desc": "Rick Owens Low Sneaks, Dark Dust / Milk"
+  },
+  {
+   "id": "chuck-70",
+   "brand": "Converse",
+   "name": "Chuck Taylor '70 High, Black / Egret",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "indie-sleaze",
+    "grunge",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/products/ConverseChuck70HiBlack-162050C.jpg?v=1579188098",
+   "link": "https://kith.com/products/converse-chuck-taylor-70-high-black-egret",
+   "price": "$95",
+   "desc": "Converse Chuck Taylor '70 High, Black / Egret"
+  },
+  {
+   "id": "vans-old-skool",
+   "brand": "Vans",
+   "name": "Premium Old Skool 36, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/Premium-Old-Skool-36-Shoe-VANS-HERO_1dbdd04d-0008-4d50-b320-c78922ebb7cf.jpg?v=1794428838",
+   "link": "https://kith.com/products/vanvn000e8vhhc",
+   "price": "$130",
+   "desc": "Vans Premium Old Skool 36, Black"
+  },
+  {
+   "id": "docs-1461",
+   "brand": "Dr. Martens",
+   "name": "1461 MT Derby in Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "grunge",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0624/0605/files/NOTRE-CHICAGO-Dr.Martens-1461MTSteelToeShoeinWyomingBlack-43093001-201589.jpg?v=1775171741",
+   "link": "https://notre-shop.com/products/1461-mt-derby-in-black",
+   "price": "$190",
+   "desc": "Dr. Martens 1461 MT Derby in Black"
+  },
+  {
+   "id": "churchs-loafer",
+   "brand": "Church's",
+   "name": "Leather Loafers, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/8056811753279_CHURCHSMMAIN_01.jpg?v=1767713795",
+   "link": "https://shop-us.doverstreetmarket.com/products/churchs-leather-loafers-black-edb1599aiof0aab-ss26",
+   "price": "$1120",
+   "desc": "Church's Leather Loafers, Black"
+  },
+  {
+   "id": "alden-loafer",
+   "brand": "Alden",
+   "name": "986 Cordovan Leisure Handsewn Loafer",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0186/1574/files/alden-cordovan-leisure-handsewn-moccasin-in-dark-burgundyalden-431181_R.jpg?v=1732213850",
+   "link": "https://toddsnyder.com/products/alden-leisure-handsewn-color-8-cordovan-brown",
+   "price": "$1022",
+   "desc": "Alden 986 Cordovan Leisure Handsewn Loafer"
+  },
+  {
+   "id": "ts-wallabee",
+   "brand": "Clarks × Todd Snyder",
+   "name": "Wallabee Boot",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "preppy",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/products/ClarksToddSnyderWallabeeRed.jpg?v=1576840021",
+   "link": "https://kith.com/products/ck26149525",
+   "price": "$300",
+   "desc": "Clarks × Todd Snyder Wallabee Boot"
+  },
+  {
+   "id": "ol-camion",
+   "brand": "Our Legacy",
+   "name": "Camion Boot, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "workwear",
+    "minimal",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/OLCOCBBOurLegacyCamionBootBlack_3597.jpg?v=1769014406",
+   "link": "https://kith.com/products/olcocbb",
+   "price": "$760",
+   "desc": "Our Legacy Camion Boot, Black"
+  },
+  {
+   "id": "prada-derby",
+   "brand": "Prada",
+   "name": "Leather Shoes, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/8052218411545_PRADAMPRE_01.jpg?v=1767712807",
+   "link": "https://shop-us.doverstreetmarket.com/products/prada-leather-shoes-nero-4d3612070f0002-ss26",
+   "price": "$1120",
+   "desc": "Prada Leather Shoes, Black"
+  },
+  {
+   "id": "therapy-flats",
+   "brand": "Therapy",
+   "name": "Harley Ballet Flats Black Satin",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/0_9057bd6c-352a-4d0e-bbe7-bed3bc65ac7e.jpg?v=1794371068",
+   "link": "https://us.princesspolly.com/products/therapy-harley-ballet-flats-black-satin",
+   "price": "$69",
+   "desc": "Therapy Harley Ballet Flats Black Satin"
+  },
+  {
+   "id": "miu-ballerina",
+   "brand": "Miu Miu",
+   "name": "Ballerina Shoe, White",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/MIU_MIU_11000000351329_6735_b1db9826-2d9c-4333-b980-2b87c04121b9_1_1.jpg?v=1740506599",
+   "link": "https://shop-us.doverstreetmarket.com/products/miu-miu-ballerina-bianco-5f794d-qu6-f0009-aw23",
+   "price": "$1020",
+   "desc": "Miu Miu Ballerina Shoe, White"
+  },
+  {
+   "id": "bd-mary-jane",
+   "brand": "Brain Dead",
+   "name": "Coach Leather Wooden Mary Jane, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/imgi_28_Brain_Dead_x_Coach_Leather_Wooden_Mary_Jane_Black_Womens_Side_optimized.jpg?v=1781641743",
+   "link": "https://shop-us.doverstreetmarket.com/products/brain-dead-leather-mary-jane-black-bds26s01005688bk01-ss26",
+   "price": "$295",
+   "desc": "Brain Dead Coach Leather Wooden Mary Jane, Black"
+  },
+  {
+   "id": "pp-knee-boots",
+   "brand": "Princess Polly",
+   "name": "Sawyer Knee High Boots Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "indie-sleaze",
+    "y2k",
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0061/8627/0804/files/1_d7d13015-515a-4a07-b392-80163e06d5d6.jpg?v=1770341938",
+   "link": "https://us.princesspolly.com/products/sawyer-knee-high-boots-black",
+   "price": "$89",
+   "desc": "Princess Polly Sawyer Knee High Boots Black"
+  },
+  {
+   "id": "vw-treasure",
+   "brand": "Vivienne Westwood",
+   "name": "Treasure Boot, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/71020048W-C009S_N401_1_jpg.jpg?v=1783432176",
+   "link": "https://shop-us.doverstreetmarket.com/products/vivienne-westwood-treasure-boot-black-71020048w-c009s-n401-aw26",
+   "price": "$1110",
+   "desc": "Vivienne Westwood Treasure Boot, Black"
+  },
+  {
+   "id": "sr-combat",
+   "brand": "Simone Rocha",
+   "name": "Platform Buckle Combat Boot, Black",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "opium",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/PT50740_0.jpg?v=1785503664",
+   "link": "https://cncpts.com/products/simone-rocha-platform-buckle-combat-boot-black",
+   "price": "$394",
+   "desc": "Simone Rocha Platform Buckle Combat Boot, Black"
+  },
+  {
+   "id": "spezial-green",
+   "brand": "adidas × Sporty & Rich",
+   "name": "Handball Spezial, Dark Green",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "blokecore",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/AAJP7067ADIDASxSPORTYRICHHandballSpezialCollegiateAmericana_4271.jpg?v=1740058073",
+   "link": "https://kith.com/products/aajp7067",
+   "price": "$130",
+   "desc": "adidas × Sporty & Rich Handball Spezial, Dark Green"
+  },
+  {
+   "id": "ald-nb-991",
+   "brand": "New Balance × Aimé Leon Dore",
+   "name": "Made in UK 991",
+   "slot": "shoes",
+   "kind": "shoes",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "preppy",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0302/7829/files/NB25FS009_CHOCOLATE_-14-06copy.jpg?v=1765919004",
+   "link": "https://aimeleondore.com/products/ald-new-balance-made-in-uk-993",
+   "price": "$280",
+   "desc": "New Balance × Aimé Leon Dore Made in UK 991"
+  },
+  {
+   "id": "ch-dog-tag",
+   "brand": "Chrome Hearts",
+   "name": "Fleur De Lis Dog Tag Necklace, Silver",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "drip",
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/WGAQZJ8J62OVB000-Detail.jpg?v=1796167782",
+   "link": "https://kith.com/products/wgaqzj8j62ovb000",
+   "price": "$2500",
+   "desc": "Chrome Hearts Fleur De Lis Dog Tag Necklace, Silver"
+  },
+  {
+   "id": "ch-cross-bracelet",
+   "brand": "Chrome Hearts",
+   "name": "Fancy Link Cuban Cross Clip Bracelet, Silver",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "drip"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/WGAQZJ5ZO2OVB006-Detail.jpg?v=1796167782",
+   "link": "https://kith.com/products/wgaqzj5zo2ovb006",
+   "price": "$7950",
+   "desc": "Chrome Hearts Fancy Link Cuban Cross Clip Bracelet, Silver"
+  },
+  {
+   "id": "prada-sunglasses",
+   "brand": "Prada",
+   "name": "Symbole PR 17WS Rectangular Sunglasses, Black / Dark Grey",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "drip",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/0PR17WS1AB5S0-Detail.jpg?v=1791295353",
+   "link": "https://kith.com/products/0pr17ws1ab5s0",
+   "price": "$548",
+   "desc": "Prada Symbole PR 17WS Rectangular Sunglasses, Black / Dark Grey"
+  },
+  {
+   "id": "miu-sunglasses",
+   "brand": "Miu Miu",
+   "name": "Logo Sunglasses, Black",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "drip",
+    "coquette",
+    "y2k"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/0MU11WS1AB5S0-Detail.jpg?v=1793050379",
+   "link": "https://kith.com/products/0mu11ws1ab5s0",
+   "price": "$518",
+   "desc": "Miu Miu Logo Sunglasses, Black"
+  },
+  {
+   "id": "ro-gemini",
+   "brand": "Rick Owens",
+   "name": "Gemini Bag, Dark Pearl",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "opium"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20260827_8056070575902_323.jpg?v=1788521805",
+   "link": "https://shop-us.doverstreetmarket.com/products/rick-owens-gemini-bag-drkpearl-rr02f4424-lcs-48-aw26",
+   "price": "$2875",
+   "desc": "Rick Owens Gemini Bag, Dark Pearl"
+  },
+  {
+   "id": "vw-pearls",
+   "brand": "Vivienne Westwood",
+   "name": "Pearl Drop Earrings, Platinum",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette",
+    "indie-sleaze"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/20261002_5387116_758.jpg?v=1791228869",
+   "link": "https://shop-us.doverstreetmarket.com/products/vivienne-westwood-pearl-drop-earrings-platinum-62020034-02p760-p760-aw26",
+   "price": "$315",
+   "desc": "Vivienne Westwood Pearl Drop Earrings, Platinum"
+  },
+  {
+   "id": "vw-holdall",
+   "brand": "Vivienne Westwood",
+   "name": "Shirley Small Holdall, Black",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/4703000LW-C009F_N401_1_jpg.jpg?v=1783528381",
+   "link": "https://shop-us.doverstreetmarket.com/products/vivienne-westwood-shirley-small-holdall-black-4703000lw-c009f-n401-aw26",
+   "price": "$870",
+   "desc": "Vivienne Westwood Shirley Small Holdall, Black"
+  },
+  {
+   "id": "cdg-big-bow",
+   "brand": "Comme des Garçons",
+   "name": "Big Bow, Red",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "coquette"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/SA8100BB-2_01.jpg?v=1770307022",
+   "link": "https://cncpts.com/products/comme-des-garcons-big-bow-red",
+   "price": "$312",
+   "desc": "Comme des Garçons Big Bow, Red"
+  },
+  {
+   "id": "arc-toque",
+   "brand": "Arc'teryx",
+   "name": "Word Head Toque, Larch/Arctic Silk",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "gorpcore"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0043/5673/5045/files/X000007590-023399.jpg?v=1788271002",
+   "link": "https://cncpts.com/products/arcteryx-word-head-toque-larch-arctic-silk",
+   "price": "$50",
+   "desc": "Arc'teryx Word Head Toque, Larch/Arctic Silk"
+  },
+  {
+   "id": "uc-beanie",
+   "brand": "Undercover",
+   "name": "Ribbed Beanie, Black",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "grunge",
+    "skater",
+    "archive"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/UC2F4H02_BLK-1.jpg?v=1782485578",
+   "link": "https://shop-us.doverstreetmarket.com/products/undercover-beanie-black-uc2f4h02-aw26",
+   "price": "$230",
+   "desc": "Undercover Ribbed Beanie, Black"
+  },
+  {
+   "id": "uc-cap",
+   "brand": "Undercover",
+   "name": "Curved Hat, Charcoal",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "casual"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0491/1471/0168/files/imgi_1_UNDERCOVER_16000006279762_0029.jpg?v=1790785911",
+   "link": "https://shop-us.doverstreetmarket.com/products/undercover-cap-charcoal-uc2f4h03-2-aw26",
+   "price": "$410",
+   "desc": "Undercover Curved Hat, Charcoal"
+  },
+  {
+   "id": "bk-chrome-cap",
+   "brand": "Bare Knuckles",
+   "name": "Chrome Logo Hat in Vintage Black",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "streetwear",
+    "skater"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0624/0605/files/NOTRE-CHICAGO-BareKnuckles-ChromeLogoHatinVintageBlack-BK-Chrome-Hat-Black-214934.jpg?v=1792158006",
+   "link": "https://notre-shop.com/products/chrome-logo-hat-in-vintage-black",
+   "price": "$75",
+   "desc": "Bare Knuckles Chrome Logo Hat in Vintage Black"
+  },
+  {
+   "id": "drakes-tie",
+   "brand": "Drake's",
+   "name": "Turbo Stripe Silk Tie",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "man",
+   "styles": [
+    "old-money",
+    "preppy"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0186/1574/files/drakes-turbo-stripe-silk-tiedrakes-163471.jpg?v=1713327718",
+   "link": "https://toddsnyder.com/products/drakes-turbo-stripes-woven-tie-multi-multi",
+   "price": "$225",
+   "desc": "Drake's Turbo Stripe Silk Tie"
+  },
+  {
+   "id": "timex-marlin",
+   "brand": "Timex × Todd Snyder",
+   "name": "Marlin Mesh Watch",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "old-money",
+    "preppy",
+    "minimal"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0186/1574/files/TW2Y83900_R.jpg?v=1777491354",
+   "link": "https://toddsnyder.com/products/ts-x-timex-mesh-marlin-watchpink",
+   "price": "$199",
+   "desc": "Timex × Todd Snyder Marlin Mesh Watch"
+  },
+  {
+   "id": "miu-sunglasses-gold",
+   "brand": "Miu Miu",
+   "name": "Aube Sunglasses, Gold / Dark Grey",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "woman",
+   "styles": [
+    "old-money",
+    "clean"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/MIU0MU54YS5AK5S0-Detail.jpg?v=1793050378",
+   "link": "https://kith.com/products/miu0mu54ys5ak5s0",
+   "price": "$667",
+   "desc": "Miu Miu Aube Sunglasses, Gold / Dark Grey"
+  },
+  {
+   "id": "ch-snake-ring",
+   "brand": "Chrome Hearts",
+   "name": "Snake Ring, Sterling Silver",
+   "slot": "extra",
+   "kind": "acc",
+   "fit": "regular",
+   "sex": "unisex",
+   "styles": [
+    "opium",
+    "drip",
+    "grunge"
+   ],
+   "img": "https://cdn.shopify.com/s/files/1/0094/2252/files/WGAQZJ9GI2OVB000-Detail.jpg?v=1796167782",
+   "link": "https://kith.com/products/wgaqzj9gi2ovb000",
+   "price": "$2750",
+   "desc": "Chrome Hearts Snake Ring, Sterling Silver"
+  }
+ ]
 }

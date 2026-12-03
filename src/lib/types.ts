@@ -7,46 +7,51 @@ export type Size = (typeof SIZES)[number];
 
 export interface Item {
   id: string;
+  brand: string;
   name: string;
   slot: Slot;
   kind: Kind;
   fit: Cut;
+  /** Who it's cut for; unisex pieces show for everyone. */
+  sex: Sex | "unisex";
   styles: string[];
-  color: string;
-  /** How the garment is described to the image model. */
-  desc: string;
-  /** Set for pieces the user added: the photo, as a data or blob URL. */
-  img?: string;
-  own?: boolean;
-  /** Where the user found it (a shop link), if they pasted one. */
+  /** The product photo, as the shop serves it. */
+  img: string;
+  /** The shop page. */
   link?: string;
+  price?: string;
+  /** How the garment is named to the image model. */
+  desc: string;
+  /** Added by the user from a search or a link. */
+  own?: boolean;
 }
 
 export interface Style {
   id: string;
   name: string;
-  avatar: string;
   blurb: string;
   rules: string[];
-  look: string[];
+  /** The look for each body; a style may have only one. */
+  looks: Partial<Record<Sex, string[]>>;
 }
 
-export interface Preset {
+export type Build = "slim" | "average" | "solid" | "heavy";
+export const BUILDS: Build[] = ["slim", "average", "solid", "heavy"];
+
+/** One of the mannequins. `top` and `bottom` are where its head and feet are, as fractions of the picture's height. */
+export interface Mannequin {
   id: string;
-  label: string;
   sex: Sex;
-  height: number;
-  weight: number;
-  desc: string;
+  build: Build;
+  label: string;
+  top: number;
+  bottom: number;
 }
 
 export interface Body {
   sex: Sex;
   height: number; // cm
   weight: number; // kg
-  age: number;
-  skin: string;
-  hair: string;
   /** Tape measurements in cm; estimated from height and weight when empty. */
   chest?: number;
   waist?: number;
@@ -61,10 +66,12 @@ export interface Worn {
 
 export const SLOT_ORDER: Slot[] = ["top", "mid", "outer", "bottom", "shoes", "extra"];
 export const SLOT_NAME: Record<Slot, string> = {
-  top: "Top",
-  mid: "Knit or layer",
-  outer: "Jacket or coat",
+  top: "Tops",
+  mid: "Knits and layers",
+  outer: "Jackets and coats",
   bottom: "Bottoms",
   shoes: "Shoes",
-  extra: "Extra",
+  extra: "Accessories",
 };
+/** How many accessories can be worn at once; every other slot holds one piece. */
+export const MAX_EXTRAS = 3;

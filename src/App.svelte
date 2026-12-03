@@ -55,8 +55,9 @@
 
 <footer>
   <p class="tiny">
-    Try-ons are made by FLUX [klein] from Black Forest Labs: FLUX 3 on a free Hugging Face Space, or FLUX.2 4B on Cloudflare Workers AI.
-    The catalogue is generated, not real products. Your model, pieces and looks are kept in this browser only.
+    Try-ons are made by FLUX [klein] from Black Forest Labs: FLUX.2 4B on Cloudflare Workers AI, or FLUX 3 on a free Hugging Face Space.
+    Pieces, names, prices and photos come from the shops that sell them and link back there; Fitcheck sells nothing and isn't affiliated with any brand.
+    Your measurements, pieces and looks stay in this browser.
   </p>
 </footer>
 
@@ -69,10 +70,10 @@
     <section>
       <h3>Which model dresses you</h3>
       <div class="choices">
+        <label><input type="radio" name="prefer" checked={app.prefer === "fast"} onchange={() => app.setPrefer("fast")} />
+          <span><strong>Fastest first.</strong> FLUX.2 [klein] 4B, about 8 s, from a small pool everyone shares. Falls back to FLUX 3 when the pool is used up.</span></label>
         <label><input type="radio" name="prefer" checked={app.prefer === "best"} onchange={() => app.setPrefer("best")} />
           <span><strong>Best quality first.</strong> FLUX 3 [klein], 15–40 s. Falls back to the fast one when your free runs are used up.</span></label>
-        <label><input type="radio" name="prefer" checked={app.prefer === "fast"} onchange={() => app.setPrefer("fast")} />
-          <span><strong>Fastest first.</strong> FLUX.2 [klein] 4B, about 8 s, from a small pool everyone shares.</span></label>
       </div>
     </section>
     <section>

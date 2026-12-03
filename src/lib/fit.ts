@@ -19,14 +19,15 @@ export function measures(b: Body) {
   return { chest: b.chest || e.chest, waist: b.waist || e.waist, hips: b.hips || e.hips };
 }
 
-// Upper bounds (cm) of each size, XS..XXL. Generic EU letter sizing.
+// Upper bounds (cm) of each size, XS..XXL: chest and waist from typical EU/US letter charts,
+// height from the "fits height" column most brands print (Nike, Uniqlo, adidas, H&M).
 const CHART = {
-  man: { chest: [89, 96, 104, 112, 120, 128], waist: [73, 79, 86, 94, 102, 110] },
-  woman: { chest: [83, 88, 94, 100, 107, 114], waist: [64, 69, 75, 81, 88, 95] },
+  man: { chest: [88, 95, 102, 110, 118, 126], waist: [72, 78, 85, 93, 101, 109], height: [167, 173, 179, 185, 193, 199] },
+  woman: { chest: [82, 87, 93, 99, 106, 113], waist: [64, 69, 75, 81, 88, 95], height: [160, 166, 172, 178, 184, 190] },
 };
 
 function sizeFor(bounds: number[], cm: number): number {
-  const i = bounds.findIndex((max) => cm <= max);
+  const i = bounds.findIndex((max) => cm < max);
   return i === -1 ? bounds.length - 1 : i;
 }
 
@@ -34,12 +35,14 @@ function sizeFor(bounds: number[], cm: number): number {
 export function recommend(b: Body, item: Item): Size | null {
   const m = measures(b);
   const c = CHART[b.sex];
-  if (item.kind === "top" || item.kind === "outer") return SIZES[sizeFor(c.chest, m.chest)];
+  // a size must be wide enough for the chest and long enough for the body: the larger of the two wins
+  const byHeight = sizeFor(c.height, b.height);
+  if (item.kind === "top" || item.kind === "outer") return SIZES[Math.max(sizeFor(c.chest, m.chest), byHeight)];
   if (item.kind === "bottom") {
-    // hips decide for skirts and slim cuts as often as the waist does
+    // hips decide for skirts and slim cuts as often as the waist does; leg length allows one size less
     const byWaist = sizeFor(c.waist, m.waist);
     const byHips = b.sex === "woman" ? sizeFor([89, 94, 100, 106, 113, 120], m.hips) : byWaist;
-    return SIZES[Math.max(byWaist, byHips)];
+    return SIZES[Math.max(byWaist, byHips, byHeight - 1)];
   }
   return null;
 }

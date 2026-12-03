@@ -6,11 +6,13 @@ Try clothes on a model with your height and build, from the front and from behin
 
 ## What it does
 
-- **Styles.** Nine ready-made looks (old money, indie sleaze, streetwear, casual, minimal, archive, Y2K, gorpcore, workwear), each shown front and back. One click puts the whole look on.
-- **Fitting room.** A rail of 65 pieces in six layers: top, knit, jacket, bottoms, shoes, extras. Each piece in the outfit gets a size picker. Fitcheck estimates your chest, waist and hips from height and weight, recommends a size, and tells you how the size you picked will sit ("Close fit", "Relaxed", "Far too big"). The size goes into the picture, so an XL sweater on an S body really hangs off the shoulders.
-- **Front and back.** The back view is made from your back photo (or the model's), the front result and the pieces, so the outfit stays the same when you turn around.
-- **Your model.** Pick one of six bodies, build one from sex, age, height, weight, skin and hair, or upload your own front and back photos.
-- **Add a piece you found.** A photo, a shop link (Fitcheck reads the product picture from the page) or just a few words ("rust corduroy overshirt") — no-name shops work as well as big ones.
+- **Real pieces.** The rail holds about 150 pieces from real shops (Dover Street Market, Kith, Concepts, Union LA, Notre, Aimé Leon Dore, Drake's, Princess Polly and more): Rick Owens, Balenciaga, Arc'teryx, Salomon, adidas Samba, Carhartt WIP, Miu Miu. Each one has the shop's own photo, its price and a link to buy.
+- **Find anything.** "Find any piece online" searches 16 shops at once, through the same public product search their own sites use; or paste a product link from any shop.
+- **Styles.** Eighteen looks for men and women: streetwear, drip, opium, archive, old money, minimal, casual, indie sleaze, Y2K, gorpcore, workwear, skater, blokecore, techwear, grunge, preppy, clean fit, coquette.
+- **A mannequin with your build.** Set sex, height and weight (and tape measurements if you have them). Fitcheck picks one of eight faceless mannequins by build and stands it to scale against a height chart in the mirror.
+- **Sizes that mean something.** Your letter size comes from chest, waist and height, the columns brands print. Pick a size up or down and the try-on shows it: "Far too big" really hangs off the shoulders.
+- **Front and back.** The back view is made from the mannequin's back, the front result and the pieces, so the outfit stays the same when you turn around.
+- **Layers.** Tee, knit, jacket, bottoms, shoes and up to three accessories at once.
 - **Looks.** Save try-ons, then mark each piece *Buy* or *Skip*. The page counts the pieces ruled out before ordering.
 
 Everything you make stays in your browser (IndexedDB). There are no accounts of our own and no server-side storage.
@@ -32,7 +34,7 @@ If one engine is out of free runs, Fitcheck falls back to the other. You choose 
 
 A try-on is a multi-reference image edit: the model photo plus the garment pictures, with a prompt that lists each piece by role (base layer, knit, jacket, bottoms, shoes), how it's worn (tucked, open, cuffed) and how it fits in the chosen size. Outfits with more pieces than the model accepts are dressed in passes, keeping what's already on.
 
-The catalogue, the six bodies and the nine looks were generated with the same models by [`scripts/generate.ts`](scripts/generate.ts); none of them are real products or real people.
+The mannequins and the photographed style looks were generated with the same models by [`scripts/generate.ts`](scripts/generate.ts). The rail is built from [`scripts/spec.py`](scripts/spec.py) by [`scripts/build_catalog.py`](scripts/build_catalog.py), which looks each piece up in its shop. Product names, prices and photos belong to the brands and shops; Fitcheck links to them and sells nothing.
 
 ### Code
 
@@ -41,7 +43,7 @@ The catalogue, the six bodies and the nine looks were generated with the same mo
 - `src/lib/engine.ts` — the two engines, fallback, quota errors
 - `src/lib/tryon.ts` — front passes and the back view
 - `src/lib/state.svelte.ts` — app state (Svelte 5 runes), render cache
-- `worker/src/index.ts` — Cloudflare Worker: `/generate` (Workers AI, per-IP daily cap, origin allowlist) and `/fetch` (reads a product picture from a shop link)
+- `worker/src/index.ts` — Cloudflare Worker: `/generate` (Workers AI, per-IP daily cap, origin allowlist), `/search` (asks 16 Shopify storefronts' public `/search/suggest.json`), `/fetch` (reads a product picture from a link) and `/img` (serves a product photo with CORS for the image model)
 
 ## Run it
 

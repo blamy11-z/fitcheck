@@ -22,6 +22,23 @@ export class QuotaError extends Error {
   }
 }
 
+/** The engine didn't answer in time or is down: worth trying the next one. */
+export class BusyError extends Error {
+  constructor(public engine: EngineId, message: string) {
+    super(message);
+  }
+}
+
+/** How long to wait for one picture before trying the next engine. */
+const TIMEOUT = { hf: 150_000, cf: 60_000 };
+
+function withTimeout<T>(engine: EngineId, p: Promise<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new BusyError(engine, `${ENGINES[engine].name} took too long`)), TIMEOUT[engine]);
+    p.then((v) => (clearTimeout(t), resolve(v)), (e) => (clearTimeout(t), reject(e)));
+  });
+}
+
 export interface GenRequest {
   /** The prompt, given the number of the first picture for this engine. */
   prompt: (first: First) => string;
@@ -35,6 +52,8 @@ export interface GenRequest {
   cf?: { account: string; token: string };
   /** Downscales a picture to fit a square of `side` pixels. The browser default uses a canvas. */
   shrink?: (b: Blob, side: number) => Promise<Blob>;
+  /** Told how many try-ons the shared pool has left for this visitor today. */
+  onLeft?: (n: number) => void;
 }
 
 let conn: { token?: string; client: Promise<Client> } | null = null;
@@ -112,6 +131,8 @@ async function runCF(r: GenRequest): Promise<Blob> {
     if (res.status === 429 || /allocation|neurons|4006|quota/i.test(text)) throw new QuotaError("cf", false, text);
     throw new Error(`${res.status} ${text.slice(0, 200)}`);
   }
+  const left = res.headers.get("X-Runs-Left");
+  if (left !== null) r.onLeft?.(Number(left));
   if (direct) {
     const j = await res.json();
     if (!j.success || !j.result?.image) throw new Error(JSON.stringify(j.errors ?? j).slice(0, 200));
@@ -123,7 +144,7 @@ async function runCF(r: GenRequest): Promise<Blob> {
 
 /** One generation on one engine. */
 export function generateOn(engine: EngineId, r: GenRequest): Promise<Blob> {
-  return engine === "hf" ? runHF(r) : runCF(r);
+  return withTimeout(engine, engine === "hf" ? runHF(r) : runCF(r));
 }
 
 /**
@@ -138,9 +159,12 @@ export async function generate(order: EngineId[], r: GenRequest): Promise<{ blob
       return { blob: await generateOn(e, r), engine: e };
     } catch (err) {
       last = err;
-      if (!(err instanceof QuotaError)) throw err;
+      if (!(err instanceof QuotaError) && !(err instanceof BusyError)) throw err;
+      // a connection that hung is not reused
+      if (err instanceof BusyError && e === "hf") conn = null;
     }
   }
+  // if any engine was only busy, say so rather than "out of free runs"
   throw last ?? new Error("no engine available");
 }
 

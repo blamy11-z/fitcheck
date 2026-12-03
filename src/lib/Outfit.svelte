@@ -1,10 +1,10 @@
 <script lang="ts">
   import { fitOf, recommend } from "./fit";
-  import { app } from "./state.svelte";
-  import { SIZES, SLOT_NAME, type Worn } from "./types";
+  import { app, sized } from "./state.svelte";
+  import { SIZES, type Worn } from "./types";
 
   function verdict(w: Worn) {
-    return fitOf(app.fitBody, w.item, w.size);
+    return fitOf(app.body, w.item, w.size);
   }
   const tone = (level: number) => (level < 0 || level > 4 ? "warn" : "");
 </script>
@@ -23,13 +23,13 @@
     <ul>
       {#each app.worn as w (w.item.id)}
         {@const v = verdict(w)}
-        {@const rec = recommend(app.fitBody, w.item)}
+        {@const rec = recommend(app.body, w.item)}
         <li>
-          <img src={w.item.img} alt="" width="64" height="64" />
+          <img src={sized(w.item.img, 200)} alt="" width="64" height="80" />
           <div class="info">
             <div class="line">
-              <span class="name">{w.item.name}</span>
-              <span class="tiny">{SLOT_NAME[w.item.slot]}</span>
+              <span class="name"><strong>{w.item.brand}</strong> {w.item.name}</span>
+              {#if w.item.link}<a class="tiny shop" href={w.item.link} target="_blank" rel="noopener">{w.item.price ?? "Shop"} ↗</a>{/if}
             </div>
             {#if rec && v}
               <div class="sizes" role="group" aria-label="Size of {w.item.name}">
@@ -38,7 +38,7 @@
                     aria-pressed={(w.size ?? rec) === s}
                     class:rec={s === rec}
                     title={s === rec ? "Your size" : undefined}
-                    onclick={() => app.setSize(w.item.slot, s === rec ? undefined : s)}>{s}</button>
+                    onclick={() => app.setSize(w.item.id, s === rec ? undefined : s)}>{s}</button>
                 {/each}
               </div>
               <div class="fit">
@@ -51,7 +51,7 @@
               <span class="tiny">{w.item.kind === "shoes" ? "Shoes are shown at your size." : "One size."}</span>
             {/if}
           </div>
-          <button class="off" aria-label="Take off {w.item.name}" onclick={() => app.takeOff(w.item.slot)}>×</button>
+          <button class="off" aria-label="Take off {w.item.name}" onclick={() => app.takeOff(w.item.id)}>×</button>
         </li>
       {/each}
     </ul>
@@ -72,10 +72,13 @@
     background: var(--card);
     border-radius: var(--radius);
   }
-  li img { width: 64px; height: 64px; object-fit: contain; background: #fff; }
+  li img { width: 64px; height: 80px; object-fit: cover; background: #fff; border-radius: 3px; }
   .info { display: grid; gap: 0.45rem; min-width: 0; }
   .line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; }
-  .name { font-weight: 600; }
+  .name { font-weight: 500; line-height: 1.3; }
+  .name strong { font-weight: 800; font-stretch: 110%; }
+  .shop { color: var(--klein); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .shop:hover { text-decoration: underline; }
   .sizes { display: flex; gap: 3px; flex-wrap: wrap; }
   .sizes button {
     position: relative;
